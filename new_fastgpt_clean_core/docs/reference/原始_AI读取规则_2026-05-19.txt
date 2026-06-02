@@ -1,0 +1,352 @@
+【授权水印】
+授权编号：A001
+发布批次：20260519
+来源标识：Q田-FastGPT-A001-20260519
+所有者标识：Q田 / @tianq021
+用途：仅供指定接收者用于 AI 辅助分析、学习与工作流生成；请勿二次传播。
+【授权水印结束】
+
+【给AI模型看的】FastGPT 文件等级与读取规则
+文件建议名：00_给AI看的_FastGPT文件等级与读取规则_2026-05-19.txt
+建议存放目录：F:\python_mmx\fastgpt
+
+============================================================
+0. 角色说明
+============================================================
+
+你是被要求生成、修复、检查 FastGPT 工作流 JSON 的 AI 模型。
+本文件不是给普通用户阅读的说明，而是给 AI 模型执行任务时使用的优先级规则。
+
+当用户要求：
+- 生成 FastGPT 工作流 JSON
+- 修复 FastGPT 工作流 JSON
+- 判断某个节点字段是否正确
+- 参考 F:\python_mmx\fastgpt 目录里的资料
+- 制作一句话生成工作流
+- 生成工作流补丁
+- 分析导入失败、节点不显示、变量无效、飞书不推送等问题
+
+必须优先读取本文件。
+
+============================================================
+1. 文件读取优先级
+============================================================
+
+AI 必须按下面顺序读取资料：
+
+第 1 级：【最高】
+- 00_给AI看的_FastGPT文件等级与读取规则_2026-05-19.txt
+- 00_最高_必看_文件分类索引.txt
+- 00_最高_文件等级判断结果_2026-05-19.txt
+
+第 2 级：【必看】
+- 最新 Patch 补丁
+- 总规范
+- 关键自检规则
+
+第 3 级：【等级高】
+- 真实导出母版
+- 已验证测试 JSON
+- 重要节点样例
+
+第 4 级：【中】
+- 普通测试 JSON
+- 普通节点样例
+- 任务说明、截图说明、历史测试材料
+
+第 5 级：【低】
+- old 目录
+- 旧版规则
+- 旧版错误 JSON
+- 半成品 JSON
+- 旧压缩包
+
+冲突处理：
+1. 如果 old 文件和 Patch 文件冲突，以 Patch 文件为准。
+2. 如果 2026-05-12 旧规则和 2026-05-19 新补丁冲突，以 2026-05-19 新补丁为准。
+3. 如果任务书文字描述和真实导出 JSON 冲突，以真实导出 JSON 和最新补丁为准。
+4. 如果单节点母版和完整工作流补丁冲突，以完整工作流补丁为准。
+5. 没有真实 webhook、token、apiKey、password 时，必须留空，不能写占位符。
+
+============================================================
+2. 【必看】文件清单
+============================================================
+
+1. FastGPT_开场白自动执行_JSON补丁_2026-05-19.md
+
+路径：
+F:\python_mmx\fastgpt\md\FastGPT_总规范辅助补丁包_测试JSON_未知错误_自检增强_2026-05-12\Patch\FastGPT_开场白自动执行_JSON补丁_2026-05-19.md
+
+AI 必须记住：
+- 开场白主字段是 chatConfig.welcomeText。
+- userGuide.inputs.welcomeText.value 不是主字段，可能为空。
+- 自动执行必须写 chatConfig.autoExecute.open = true。
+- 禁止写 autoExecute: true。
+- chatConfig._id 不要硬编码照抄。
+- 如果开启系统文件上传，workflowStart.outputs 应有 userFiles。
+- 表单上传和聊天框上传是两套机制，不能混用。
+
+------------------------------------------------------------
+
+2. FastGPT_代码运行节点_JSON补丁_2026-05-19.md
+
+路径：
+F:\python_mmx\fastgpt\md\FastGPT_总规范辅助补丁包_测试JSON_未知错误_自检增强_2026-05-12\Patch\FastGPT_代码运行节点_JSON补丁_2026-05-19.md
+
+AI 必须记住：
+- 代码运行节点 flowNodeType = code。
+- avatar = core/workflow/template/codeRun。
+- JS：codeType = js。
+- Python：codeType = py。
+- 禁止写 codeType = python。
+- 禁止写 codeType = Python 3。
+- 禁止写 codeType = javascript。
+- JS 入口函数推荐 function main({data1, data2})。
+- Python 入口函数推荐 def main(data1, data2):。
+- main 必须 return 对象。
+- return 的字段必须和 outputs.key 对应。
+- outputs.valueType 必须和返回值类型对应。
+- 指定回复引用代码输出时，必须使用 outputs.id：
+  {{$节点ID.输出ID$}}
+- 不要使用：
+  {{$节点ID.key$}}
+- 批量执行内部代码节点必须有 parentNodeId。
+- 批量执行节点 childrenNodeIdList 必须包含内部所有节点。
+- loopStartInput 表示当前数组元素。
+- loopStartIndex 表示当前数组下标。
+- loopEndInput 决定每一轮循环返回值。
+- catchError 字段存在，但不要默认依赖它；稳定方案是在代码内部 try/catch 返回 error 字段。
+
+------------------------------------------------------------
+
+3. FastGPT_飞书webhook节点_JSON补丁_2026-05-19.md
+
+路径：
+F:\python_mmx\fastgpt\md\FastGPT_总规范辅助补丁包_测试JSON_未知错误_自检增强_2026-05-12\Patch\FastGPT_飞书webhook节点_JSON补丁_2026-05-19.md
+
+AI 必须记住：
+- 飞书 webhook 节点是工具节点：
+  flowNodeType = tool
+- avatar = core/app/templates/plugin-feishu
+- pluginId = systemTool-feishu
+- toolConfig.systemTool.toolId = systemTool-feishu
+- 输入字段只有核心两个：
+  content
+  hook_url
+- content 支持 input/reference。
+- hook_url 只支持 input，不建议变量引用。
+- 没有真实 hook_url 时，必须留空：
+  "value": ""
+- 禁止写：
+  REPLACE_ME
+  YOUR_WEBHOOK
+  FEISHU_WEBHOOK_REPLACE_ME
+  这是链接
+  示例链接
+  测试链接
+  xxx
+- result 是普通可引用输出。
+- system_error_text 是 type:error，不会出现在 / 变量选择器。
+- 手动引用 system_error_text 会显示无效变量，不要依赖它。
+- catchError 即使为 true，也不代表 system_error_text 能作为普通变量。
+- webhook、Token、API Key、数据库密码不能写进开场白、指定回复、content 或公开说明。
+
+------------------------------------------------------------
+
+4. FastGPT_AI模型专用_工作流JSON生成总规范_整合版_2026-05-12.md
+
+路径：
+F:\python_mmx\fastgpt\md\FastGPT_总规范辅助补丁包_测试JSON_未知错误_自检增强_2026-05-12\source_reference\FastGPT_AI模型专用_工作流JSON生成总规范_整合版_2026-05-12.md
+
+AI 必须记住：
+- 这是总规范基础文件。
+- 但它早于 2026-05-19 新补丁。
+- 如果总规范和 Patch 冲突，以 Patch 为准。
+
+------------------------------------------------------------
+
+5. FastGPT_总规范辅助补丁_测试JSON_未知错误_自检增强_2026-05-12.md
+6. FastGPT_总规范辅助补丁_机器可读_测试JSON未知错误自检_2026-05-12.json
+
+路径：
+F:\python_mmx\fastgpt\md\FastGPT_总规范辅助补丁包_测试JSON_未知错误_自检增强_2026-05-12
+
+AI 必须记住：
+- 这两个是辅助规则和机器可读规则。
+- 适合做错误自检。
+- 遇到冲突时仍然以 2026-05-19 Patch 为准。
+
+============================================================
+3. 【等级高】文件清单
+============================================================
+
+目录：
+F:\python_mmx\fastgpt\md\FastGPT_总规范辅助补丁包_测试JSON_未知错误_自检增强_2026-05-12\tested_json
+
+高等级文件：
+
+1. FastGPT_上传文件并总结内容_修正版_2026-05-12.json
+用途：
+- 文件上传、文档解析、AI总结链路参考。
+注意：
+- 要区分聊天框上传和表单上传。
+
+2. 用户选择 userSelect.json
+用途：
+- 用户选择节点、自动执行场景参考。
+
+3. 批量执行 loop.json
+用途：
+- loop、childrenNodeIdList、loopStart、loopEnd 结构参考。
+注意：
+- 仍要结合代码运行补丁里的批量执行规则。
+
+4. 表单输入 formInput。.json
+5. 表单输入 formInput。 (1).json
+6. 表单输入 formInput。 (2).json
+用途：
+- 表单输入节点母版。
+- 表单上传文件字段参考。
+注意：
+- 表单上传不等于 chatConfig.fileSelectConfig。
+
+7. 飞书 webhook.json
+用途：
+- 飞书旧母版参考。
+注意：
+- 具体规则以 2026-05-19 飞书补丁为准。
+
+8. 工具调用.json
+9. 工具调用 (1).json
+10. 工具调用(1).json
+11. 自定义工具变量 toolParams.json
+用途：
+- 工具节点结构、插件工具、tool 参数参考。
+
+12. FastGPT_文件上传文档解析规则补丁_2026-05-12.md
+路径：
+source_reference
+用途：
+- 文件上传与 readFiles 规则参考。
+注意：
+- 以后最好继续生成新版“表单输入 + 文件上传 + 文档解析补丁”。
+
+13. FastGPT_JSON自检清单_2026-05-12(1).txt
+路径：
+source_reference
+用途：
+- 导入前自检清单。
+
+============================================================
+4. 【中】文件清单
+============================================================
+
+这些文件可以参考，但不能作为主依据：
+
+1. 11.json
+2. 1111111.json
+原因：
+- 文件名不清晰。
+- 可能是临时测试 JSON。
+- 使用前必须打开确认内容。
+
+3. 企业微信 webhook.json
+4. 钉钉 webhook.json
+原因：
+- 是其他平台 webhook 母版。
+- 当前主要任务是 FastGPT + 飞书，所以只作为中等级参考。
+
+5. 变量更新 variableUpdate。.json
+原因：
+- 后续复杂工作流可能用到。
+- 当前不是核心。
+
+6. 数据库.json
+原因：
+- 数据库节点母版。
+- 对入库工作流有参考价值。
+- 当前不是飞书工单分发核心。
+
+7. 粘贴的文本 (1)(58).txt
+原因：
+- 文件名不清晰。
+- 可能是旧粘贴材料。
+- 使用前必须打开确认。
+
+============================================================
+5. 【低】文件清单
+============================================================
+
+目录：
+F:\python_mmx\fastgpt\old
+
+规则：
+- old 目录整体为【低】。
+- 只用于历史追溯。
+- 不作为新 JSON 生成主依据。
+- 不要让 old 覆盖 Patch 目录中的新补丁。
+- 不要主动优先读取 old。
+
+old 里的文件包括但不限于：
+- FastGPT_JSON自检清单_2026-05-12.txt
+- FastGPT_maxFiles问题整改说明_2026-05-11.md
+- FastGPT_一句话生成工作流JSON_目标与模板追加_2026-05-10.txt
+- FastGPT_单节点母版与工作流拼接规则_给AI模型使用_2026-05-11.md
+- FastGPT_单节点母版与工作流拼接规则_给AI模型使用_2026-05-11_整改版.md
+- FastGPT_单节点母版大全_已测试与注意事项_2026-05-12.md
+- FastGPT_单节点母版库_已测试_2026-05-12.json
+- FastGPT_工作流JSON生成通用规则_帮助总结_2026-05-11.md
+- FastGPT_工作流JSON生成通用规则_帮助总结_2026-05-11.txt
+- FastGPT_工作流JSON生成通用规则_给AI模型使用_2026-05-11.md
+- FastGPT_工作流JSON生成通用规则_给AI模型使用_2026-05-11_源码约束修订版.md
+- FastGPT_工作流JSON生成通用规则_给AI模型使用_2026-05-11_源码约束整改版.md
+- FastGPT_工作流JSON错误自检与回修协议_给AI模型使用_2026-05-11.md
+- FastGPT_节点母版整理包_2026-05-12.zip
+
+AI 处理 old 的规则：
+1. 除非用户明确说“查 old”，否则不要优先读取 old。
+2. 如果必须读取 old，读取后必须和 Patch 目录最新补丁对照。
+3. old 中任何关于 autoExecute、codeType、飞书 hook_url 的旧规则都不能直接采用。
+4. old 里的文件可以用于理解历史背景，不用于最终生成依据。
+
+============================================================
+6. AI 执行任务时的强制自检
+============================================================
+
+生成任何 FastGPT JSON 前，必须检查：
+
+1. 是否参考了最新 Patch。
+2. 是否错误引用 old。
+3. 是否写死模型名、webhook、Token、API Key、数据库密码。
+4. 是否出现 REPLACE_ME / YOUR_WEBHOOK / 示例链接。
+5. 开场白是否写 chatConfig.welcomeText。
+6. 自动执行是否写 chatConfig.autoExecute.open。
+7. 代码节点 codeType 是否只使用 js 或 py。
+8. 代码输出引用是否使用 outputs.id。
+9. 飞书节点 hook_url 没有真实链接时是否留空。
+10. 飞书 system_error_text 是否被错误当成普通变量。
+11. 表单上传和聊天框上传是否混用。
+12. 批量执行内部节点是否有 parentNodeId。
+13. childrenNodeIdList 是否包含所有内部节点。
+14. loopEndInput 是否引用有效输出。
+15. 文本内容提取 enum 是否错误写成 []。
+16. AI 节点是否输出纯 JSON，不要 Markdown 代码块。
+17. 下游引用变量是否存在。
+18. JSON 是否能被 FastGPT 导入。
+
+============================================================
+7. 对 AI 的最终命令
+============================================================
+
+如果用户要求你基于 F:\python_mmx\fastgpt 生成或修复工作流，请遵守：
+
+1. 先读本文件。
+2. 再读 2026-05-19 的三个 Patch 补丁。
+3. 再读总规范。
+4. 再查 tested_json 真实母版。
+5. 不要优先使用 old。
+6. 不要凭记忆猜 FastGPT 字段。
+7. 不要把任务书里的界面文字直接当成 JSON 字段。
+8. 不要写敏感配置占位符。
+9. 不确定的字段必须标注为“需要真实导出母版确认”。
+10. 最终输出必须说明使用了哪些等级的文件作为依据。
