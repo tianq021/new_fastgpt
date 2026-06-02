@@ -1,0 +1,15 @@
+{
+  "auth_id": "A001",
+  "owner_display": "Q田",
+  "owner_handle": "@tianq021",
+  "batch": "20260519",
+  "source_id": "Q田-FastGPT-A001-20260519",
+  "purpose": "仅供指定接收者用于 AI 辅助分析、学习与工作流生成；请勿二次传播。",
+  "generated_at": "2026-05-19 08:15:56",
+  "watermark_policy": {
+    "txt_md": "prepended visible/HTML comment watermark",
+    "json_zip_7z_binary": "content not modified to avoid breaking import or binary integrity; tracked by manifest hash",
+    "manifest": "SHA256 list of files after watermarking, excluding manifest itself and metadata files where noted"
+  },
+  "warning": "元数据和水印只能提高追踪成本，不能阻止截图、复制、删除水印或重新整理传播。"
+}
