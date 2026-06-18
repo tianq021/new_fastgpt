@@ -19,7 +19,7 @@
           ],
           "valueType": "string",
           "label": "core.app.Welcome Text",
-          "value": ""
+          "value": "#### 欢迎使用 FastGPT 工作流\n请按照提示输入内容，系统会根据当前流程继续处理。"
         },
         {
           "key": "variables",
@@ -561,6 +561,7 @@
       "canSelectAudio": false,
       "canSelectCustomFileExtension": false,
       "customFileExtensionList": []
-    }
+    },
+    "welcomeText": "#### 欢迎使用 FastGPT 工作流\n请按照提示输入内容，系统会根据当前流程继续处理。"
   }
 }
