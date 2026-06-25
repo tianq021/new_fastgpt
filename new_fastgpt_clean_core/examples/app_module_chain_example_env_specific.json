@@ -75,7 +75,16 @@
           "value": null
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "4604aaa75bdaf3c774d14ccf1dff597214f360b7a8e0e40a214ff2ae0fb68296",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "448745",
@@ -111,7 +120,16 @@
           "valueType": "string",
           "description": ""
         }
-      ]
+      ],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "6ecd7fba7041526628936683c4ff42882b490f03dc48fe67813c48c364d422f8",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "onMlLdYqIjLTVstj",
@@ -198,7 +216,16 @@
         }
       ],
       "pluginId": "69ef2881b180ca8df8d5c846",
-      "catchError": true
+      "catchError": true,
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "e8c9c629618eaedeb865b4d4936cd895fd03050c09e346d6b45e2f27597b93b5",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "qixYx5DfuSs5L5XX",
@@ -285,7 +312,16 @@
         }
       ],
       "pluginId": "69fd3ae6b180ca8df8df0bc0",
-      "catchError": false
+      "catchError": false,
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "32f0a5056a2dde39e67c5651660ddf3fdeb7627da59b35facee499c2753c21b7",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "bemrBLtRX3Jfgcxa",
@@ -314,7 +350,16 @@
           "value": "{{$onMlLdYqIjLTVstj.answerText$}}"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "50a4e0e629492d7ce74d7ffc174aec25418f8fbef5289d534dcfd55bd7dd5736",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "t2Gzc98BpHGqiqfK",
@@ -343,7 +388,16 @@
           "value": "{{$qixYx5DfuSs5L5XX.answerText$}}"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "5a3cab2e1009bfbc26be5f0a2fbcbc02f043aa091e22ef08f72900157ac34e92",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     }
   ],
   "edges": [
@@ -381,5 +435,20 @@
       "defaultPrompt": ""
     },
     "welcomeText": "#### 欢迎使用 FastGPT 工作流\n请按照提示输入内容，系统会根据当前流程继续处理。"
+  },
+  "_antiTheftMetadata": {
+    "schema": "non_platform_virtual_metadata_v1",
+    "purpose": "源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。",
+    "platformSafety": {
+      "notInNodes": true,
+      "notInEdges": true,
+      "notInChatConfigVariables": true,
+      "notInUserGuideVariables": true
+    },
+    "ownerAlias": "tianq",
+    "contactHint": "tianq021 at google mail",
+    "studentIdHint": "202403****8046",
+    "fingerprint": "c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944",
+    "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
   }
 }

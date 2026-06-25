@@ -75,7 +75,16 @@
           "value": null
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "6e4d9a3d83d48e26f36064265768a398ac1d7655d7cd1612ac989dd31b7dee1d",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "448745",
@@ -111,7 +120,16 @@
           "valueType": "string",
           "description": ""
         }
-      ]
+      ],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "c72a380cb8b61b9f596695a1d2f5f44f218dc86a68dd951800cfa2826ba568b6",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "gI9sxln4G2T2uQb3",
@@ -368,7 +386,16 @@
           "label": "ai模型选择",
           "type": "static"
         }
-      ]
+      ],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "30a0748e3021769eb86c56358051c9d9cf78fbbbc092833bc96ae8865429e190",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "xrvwt5y0rscNXwUH",
@@ -397,7 +424,16 @@
           "value": "{{$gI9sxln4G2T2uQb3.文本$}}\n==========\n{{$gI9sxln4G2T2uQb3.formInputResult$}}\n==========\n{{$gI9sxln4G2T2uQb3.密码$}}\n==========\n{{$gI9sxln4G2T2uQb3.这是数字输入框$}}\n==========\n{{$gI9sxln4G2T2uQb3.单选$}}\n==========\n{{$gI9sxln4G2T2uQb3.多选克框$}}\n==========\n{{$gI9sxln4G2T2uQb3.开关$}}\n==========\n{{$gI9sxln4G2T2uQb3.时间点$}}\n==========\n{{$gI9sxln4G2T2uQb3.时间范围$}}\n==========\n{{$gI9sxln4G2T2uQb3.这是文件上传$}}\n==========\n{{$gI9sxln4G2T2uQb3.ai模型选择$}}\n==========\n"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "ab87807b86aa708fc0dd14bf647d4a5c02ad4a2e290e90e8cf49ae3844a88cf9",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     }
   ],
   "edges": [
@@ -423,5 +459,20 @@
       "defaultPrompt": ""
     },
     "welcomeText": "#### 欢迎使用 FastGPT 工作流\n请按照提示输入内容，系统会根据当前流程继续处理。"
+  },
+  "_antiTheftMetadata": {
+    "schema": "non_platform_virtual_metadata_v1",
+    "purpose": "源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。",
+    "platformSafety": {
+      "notInNodes": true,
+      "notInEdges": true,
+      "notInChatConfigVariables": true,
+      "notInUserGuideVariables": true
+    },
+    "ownerAlias": "tianq",
+    "contactHint": "tianq021 at google mail",
+    "studentIdHint": "202403****8046",
+    "fingerprint": "c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944",
+    "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
   }
 }

@@ -75,7 +75,16 @@
           "value": null
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "b1d5193ec54e9634c1d655a1f8a2940aaa43863ae7fa46ceb35990fa2d85e793",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "448745",
@@ -111,7 +120,16 @@
           "valueType": "string",
           "description": ""
         }
-      ]
+      ],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "52df11825f5a5f1dabbff4a8ce02f68c0bbc287accbe0aad90480595b3cb0b34",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "hjyZ5IKUflnaARZS",
@@ -169,7 +187,16 @@
           "valueDesc": "",
           "description": ""
         }
-      ]
+      ],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "fb5606cefccf9a030921334a93ab48096b0612a8f445ec6e69035a0ea1980765",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "yhdDt401C9P3qU63",
@@ -198,7 +225,16 @@
           "value": "这是选项1"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "688186f831fec00bd9328c7ba7ee79bd27a9398b8c305e4a8b7aad0da16e6f35",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "uHhB2pCQgsthekoQ",
@@ -227,7 +263,16 @@
           "value": "这是选项2"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "5bbde2cf371421249e032bd4b894d2a692ea7cef218fd0830ec4afcba5570106",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     },
     {
       "nodeId": "xVzZA7PVS657gSNv",
@@ -256,7 +301,16 @@
           "value": "这是选项3"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "_antiTheftNodeMetadata": {
+        "schema": "non_platform_node_metadata_v1",
+        "purpose": "源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。",
+        "ownerAlias": "tianq",
+        "contactHint": "tianq021 at google mail",
+        "studentIdHint": "202403****8046",
+        "nodeFingerprint": "581d6a00d7a9c3ddf1ec634a93029d8cdd21291bcb543550054ae2725d697456",
+        "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
+      }
     }
   ],
   "edges": [
@@ -298,5 +352,20 @@
       "defaultPrompt": ""
     },
     "welcomeText": "#### 欢迎使用 FastGPT 工作流\n请按照提示输入内容，系统会根据当前流程继续处理。"
+  },
+  "_antiTheftMetadata": {
+    "schema": "non_platform_virtual_metadata_v1",
+    "purpose": "源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。",
+    "platformSafety": {
+      "notInNodes": true,
+      "notInEdges": true,
+      "notInChatConfigVariables": true,
+      "notInUserGuideVariables": true
+    },
+    "ownerAlias": "tianq",
+    "contactHint": "tianq021 at google mail",
+    "studentIdHint": "202403****8046",
+    "fingerprint": "c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944",
+    "privacyNote": "不包含完整邮箱、完整学号或可直接联系的个人敏感信息。"
   }
 }
