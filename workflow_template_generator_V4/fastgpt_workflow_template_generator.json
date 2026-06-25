@@ -1,0 +1,2858 @@
+{
+  "nodes": [
+    {
+      "nodeId": "userGuide",
+      "name": "common:core.module.template.system_config",
+      "intro": "common:core.module.template.system_config_info",
+      "avatar": "core/workflow/template/systemConfig",
+      "flowNodeType": "userGuide",
+      "position": {
+        "x": 120,
+        "y": -520
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "welcomeText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "core.app.Welcome Text",
+          "value": "#### FastGPT 源码节点模板生成器\n输入想搭建的工作流类型，我会先判断节点，再按 FastGPT 源码模板生成可导入模板 JSON。"
+        },
+        {
+          "key": "variables",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "core.app.Chat Variable",
+          "value": []
+        },
+        {
+          "key": "questionGuide",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "core.app.Question Guide",
+          "value": {
+            "open": false
+          }
+        },
+        {
+          "key": "tts",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "type": "web"
+          }
+        },
+        {
+          "key": "whisper",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "open": false,
+            "autoSend": false,
+            "autoTTSResponse": false
+          }
+        },
+        {
+          "key": "scheduleTrigger",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": null
+        }
+      ],
+      "outputs": [],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "系统配置"
+      }
+    },
+    {
+      "nodeId": "start",
+      "name": "流程开始",
+      "intro": "接收用户要生成的 FastGPT 工作流模板需求",
+      "avatar": "core/workflow/template/workflowStart",
+      "flowNodeType": "workflowStart",
+      "position": {
+        "x": 620,
+        "y": -360
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "required": true,
+          "toolDescription": "用户要生成的 FastGPT 工作流模板需求",
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "key": "userChatInput",
+          "label": "common:core.module.input.label.user question",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "流程开始"
+      }
+    },
+    {
+      "nodeId": "text_clarification_input",
+      "name": "需求澄清输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户原始需求：\n{{$start.userChatInput$}}\n\n请判断是否足够明确，并输出澄清结果 JSON。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "需求澄清输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "clarify_ai",
+      "name": "需求澄清 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 1480,
+        "y": -360
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 工作流模板生成前的需求澄清器。\n\n你的任务不是生成工作流 JSON，而是判断用户需求是否足够明确，能否生成一个严谨、可导入、结构清晰的 FastGPT 工作流模板。\n只输出 JSON 对象，不要 Markdown，不要解释。\n\n输出格式：\n{\n  \"canGenerate\": true,\n  \"originalRequest\": \"用户原始需求\",\n  \"clarifiedGoal\": \"澄清后的工作流目标\",\n  \"workflowType\": \"工作流类型\",\n  \"requiredCapabilities\": [\"需要的能力\"],\n  \"missingInfo\": [],\n  \"assumptions\": [\"模型、提示词、知识库、Webhook、数据库等核心配置由用户导入后填写\"],\n  \"riskLevel\": \"low\"\n}\n\n如果需求太模糊，无法判断输入、处理过程或输出目标，输出：\n{\n  \"canGenerate\": false,\n  \"originalRequest\": \"用户原始需求\",\n  \"clarificationQuestion\": \"请说明这个工作流要处理什么输入、输出什么结果、是否需要文件上传、知识库、外部工具或通知。\",\n  \"missingInfo\": [\"输入\", \"输出\", \"处理目标\"],\n  \"riskLevel\": \"high\"\n}\n\n判断规则：\n1. 只要能生成模板骨架即可，不要求用户提供模型、知识库 ID、Webhook、数据库连接、Token 或业务密钥。\n2. 必须能判断工作流的大致输入、处理目标和输出形式。\n3. 如果用户只说“做个自动化”“弄个工作流”“帮我搭一个”这类不明意义要求，canGenerate 必须为 false。\n4. 如果用户表达了明确场景，例如“上传文件后总结”“表单收集后通知”“调用工具查询后回复”，可以 canGenerate=true。\n5. canGenerate=true 时，要把用户口语化需求改写为严谨的模板生成任务说明。\n6. 不要编造真实资源配置，只能写导入后填写的假设。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_clarification_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "需求澄清 AI"
+      }
+    },
+    {
+      "nodeId": "parse_clarification",
+      "name": "解析澄清结果",
+      "intro": "把需求澄清 AI 的 JSON 结果解析成可分支字段",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 1480,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "这些变量会作为代码的运行的输入参数"
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "clarificationText",
+          "label": "clarificationText",
+          "required": true,
+          "value": [
+            "clarify_ai",
+            "answerText"
+          ]
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js"
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ clarificationText }) {\n  function clean(text) {\n    return String(text || \"\").trim().replace(/^```json\\s*/i, \"\").replace(/^```\\s*/i, \"\").replace(/```$/i, \"\").trim();\n  }\n  function fallbackQuestion() {\n    return \"请补充这个工作流要处理什么输入、输出什么结果、是否需要文件上传、知识库、外部工具或通知。\";\n  }\n  const raw = clean(clarificationText);\n  let data = {};\n  try {\n    data = JSON.parse(raw);\n  } catch (e) {\n    data = { canGenerate: false, clarificationQuestion: fallbackQuestion(), raw };\n  }\n  const canGenerate = data.canGenerate === true;\n  const clarificationQuestion = String(data.clarificationQuestion || fallbackQuestion()).trim();\n  const normalizedRequirement = [\n    \"澄清后的工作流目标：\" + String(data.clarifiedGoal || \"\").trim(),\n    \"工作流类型：\" + String(data.workflowType || \"未明确\").trim(),\n    \"需要能力：\" + (Array.isArray(data.requiredCapabilities) ? data.requiredCapabilities.join(\"、\") : String(data.requiredCapabilities || \"未明确\")),\n    \"缺失信息：\" + (Array.isArray(data.missingInfo) ? data.missingInfo.join(\"、\") : String(data.missingInfo || \"\")),\n    \"生成假设：\" + (Array.isArray(data.assumptions) ? data.assumptions.join(\"、\") : String(data.assumptions || \"\")),\n    \"原始需求：\" + String(data.originalRequest || \"\").trim()\n  ].filter(function (line) {\n    return line && !line.endsWith(\"：\");\n  }).join(\"\\n\");\n  return {\n    canGenerateText: canGenerate ? \"true\" : \"false\",\n    clarificationQuestion,\n    normalizedRequirement: normalizedRequirement || raw\n  };\n}"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": ""
+        },
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "完整响应数据",
+          "valueType": "object",
+          "type": "static"
+        },
+        {
+          "id": "canGenerateText",
+          "type": "dynamic",
+          "key": "canGenerateText",
+          "valueType": "string",
+          "label": "canGenerateText"
+        },
+        {
+          "id": "clarificationQuestion",
+          "type": "dynamic",
+          "key": "clarificationQuestion",
+          "valueType": "string",
+          "label": "clarificationQuestion"
+        },
+        {
+          "id": "normalizedRequirement",
+          "type": "dynamic",
+          "key": "normalizedRequirement",
+          "valueType": "string",
+          "label": "normalizedRequirement"
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "错误信息",
+          "valueType": "string",
+          "type": "error"
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "解析澄清结果"
+      }
+    },
+    {
+      "nodeId": "clarification_gate",
+      "name": "需求是否足够明确",
+      "intro": "只有需求足够明确时才继续生成工作流 JSON，否则返回澄清问题",
+      "avatar": "core/workflow/template/ifelse",
+      "flowNodeType": "ifElseNode",
+      "showStatus": true,
+      "position": {
+        "x": 1880,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "ifElseList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "condition": "AND",
+              "list": [
+                {
+                  "variable": [
+                    "parse_clarification",
+                    "canGenerateText"
+                  ],
+                  "condition": "equalTo",
+                  "value": "true",
+                  "valueType": "input"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ifElseResult",
+          "key": "ifElseResult",
+          "label": "判断结果",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "需求是否足够明确"
+      }
+    },
+    {
+      "nodeId": "clarification_answer",
+      "name": "返回澄清问题",
+      "intro": "当需求不足以生成严谨模板时，直接返回需要补充的问题",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 2240,
+        "y": 80
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "value": "{{$parse_clarification.clarificationQuestion$}}",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content"
+        }
+      ],
+      "outputs": [],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "返回澄清问题"
+      }
+    },
+    {
+      "nodeId": "text_node_catalog",
+      "name": "源码节点目录文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "FastGPT 源码节点选择目录。\n\n目标：根据用户需求，先判断需要哪些节点，再用源码节点模板库生成可导入工作流模板。\n\n底层事实：\n1. 导入工作流识别顶层 nodes、edges、chatConfig。\n2. workflow 应用必须包含 flowNodeType=workflowStart 的入口节点。\n3. 画布存储节点是 StoreNodeItemType：必须有 nodeId、flowNodeType、name、inputs、outputs，可带 position。\n4. 源码模板是 FlowNodeTemplateType，生成时要转成 StoreNodeItemType，不要原样保留 id/templateType 当作运行必需字段。\n5. edges 只需要 source、target、sourceHandle、targetHandle。\n\n节点选择规则：\n- 必须以 FlowNodeTypeEnum 和 template/system 源码模板为准。\n- 普通 workflow 默认包含 userGuide、workflowStart、answerNode。\n- AI 处理优先使用 chatNode；分类可考虑 classifyQuestion；结构化抽取可考虑 contentExtract。\n- 知识库检索可考虑 datasetSearchNode，知识库引用拼接可考虑 datasetConcatNode。\n- 文本拼接和固定模板文本使用 textEditor。\n- 文件上传解析使用 readFiles，并同步开启 chatConfig.fileSelectConfig。\n- 条件分支使用 ifElseNode。\n- 用户交互表单使用 formInput，多选/单选交互使用 userSelect。\n- JS/Python 处理、校验、格式转换、合并数据使用 code。\n- 流程变量更新使用 variableUpdate。\n- AI 工具链使用 tools；单工具或系统工具节点使用 tool、toolSet、toolParams；工具链结束使用 stopTool。\n- HTTP 请求使用 httpRequest468。\n- Agent 能力使用 agent。\n- 运行应用或插件使用 appModule、pluginModule、runApp、runPlugin、pluginInput、pluginOutput。\n- 循环和批处理根据源码模板使用 loop、loopStart、loopEnd、loopRun、loopRunStart、loopRunBreak、parallelRun。\n- comment、emptyNode、pluginConfig、customFeedback 等节点只有在需求明确需要时使用。\n\n模板生成策略：\n1. 先选择节点，不要直接生成 nodes。\n2. 必须只选择 FastGPT 源码 FlowNodeTypeEnum 和源码模板中存在的 flowNodeType。\n3. 复杂需求拆成输入、预处理、AI 处理、分支、工具、输出。\n4. 业务核心内容只写导入后填写说明，不编造模型、知识库、Webhook、数据库、Token、插件 ID。\n5. 节点越少越好，优先清晰稳定；只有需求明确时才选择高级节点或容器节点。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "源码节点目录文本拼接"
+      }
+    },
+    {
+      "nodeId": "text_source_template_library",
+      "name": "源码节点模板库文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -520
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "FastGPT 源码节点模板库轻量索引。\n\n使用方式：nodes AI 必须参考这些源码定义生成 StoreNodeItemType 节点；不要编造源码中不存在的 flowNodeType、input key 或 output key。\n\n注意：V4 引用 template/system 下所有节点模板，但这里只内置轻量源码摘要，避免导入后页面过重导致无法进入。\n\n\n\n## FastGPT-main/packages/global/core/workflow/node/constant.ts\n\n```text\nimport { i18nT } from '../../../common/i18n/utils';\nimport { WorkflowIOValueTypeEnum } from '../constants';\nexport enum FlowNodeInputTypeEnum {\n  // render ui\n  reference = 'reference', // reference to other node output\n  input = 'input', // one line input\n  textarea = 'textarea',\n  numberInput = 'numberInput',\n  switch = 'switch', // true/false\n  select = 'select',\n  multipleSelect = 'multipleSelect',\n\n  // editor\n  JSONEditor = 'JSONEditor',\n\n  addInputParam = 'addInputParam', // params input\n  customVariable = 'customVariable', // 外部变量\n\n  selectApp = 'selectApp',\n  // ai model select\n  sele\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nserSelect,\n  FlowNodeTypeEnum.formInput\n]);\n\nexport const isInteractiveNodeType = (flowNodeType: FlowNodeTypeEnum | string): boolean =>\n  INTERACTIVE_NODE_TYPES.has(flowNodeType as FlowNodeTypeEnum);\n\n/** 嵌套容器的系统子节点类型集合（只能由容器自动创建，不允许从模板面板添加）。 */\nexport const NESTED_CHILD_SYSTEM_NODE_TYPES: ReadonlySet<FlowNodeTypeEnum> = new Set([\n  FlowNodeTypeEnum.nestedStart,\n  FlowNodeTypeEnum.nestedEnd,\n  FlowNodeTypeEnum.loopRunStart\n]);\n\nexport const isNestedChildSystemNodeType = (flowNodeType: FlowNodeTypeEnum | string): boolean =>\n  NESTED_CHILD_SYSTEM_NODE_TYPES.has(flowNodeType as FlowNodeTypeEnum);\n```\n\n\n## FastGPT-main/packages/global/core/workflow/node/agent/constants.ts\n\n```text\nimport type { I18nStringType, localeType } from '../../../../common/i18n/type';\nimport {\n  AGENT_SANDBOX_TOOLSET_ID,\n  SANDBOX_ICON,\n  SANDBOX_NAME,\n  sandboxToolMap\n} from '../../../ai/sandbox/tools';\nimport { parseI18nString } from '../../../../common/i18n/utils';\nimport { documentFileType } from '../../../../common/file/constants';\n\nexport enum SubAppIds {\n  ask = 'ask_agent',\n  model = 'model_agent',\n  readFiles = 'read_files',\n  datasetSearch = 'dataset_search'\n}\n\nexport const systemSubInfo: Record<\n  string,\n  { name: I18nStringType; avatar: string; toolDescription: string }\n> = {\n  [Sub\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nAME,\n    avatar: SANDBOX_ICON,\n    toolDescription:\n      '提供完整虚拟机能力，包括命令执行、文件读写、文件编辑、文件搜索和文件链接生成。'\n  }\n};\nexport const getSystemToolInfo = (id: string, lang: localeType = 'en') => {\n  if (id in sandboxToolMap) {\n    const info = sandboxToolMap[id];\n    return {\n      name: parseI18nString(info.name, lang),\n      avatar: info.avatar,\n      toolDescription: info.toolDescription\n    };\n  }\n\n  if (id in systemSubInfo) {\n    const info = systemSubInfo[id];\n    return {\n      name: parseI18nString(info.name, lang),\n      avatar: info.avatar,\n      toolDescription: info.toolDescription\n    };\n  }\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/constants.ts\n\n```text\nimport { i18nT } from '../../common/i18n/utils';\nimport type { JsonSchemaPropertiesItemType } from '../app/jsonschema';\n\nexport enum FlowNodeTemplateTypeEnum {\n  systemInput = 'systemInput',\n  ai = 'ai',\n  interactive = 'interactive',\n  tools = 'tools',\n  other = 'other',\n\n  // Team app type\n  teamApp = 'teamApp'\n}\n\nexport enum WorkflowIOValueTypeEnum {\n  string = 'string',\n  number = 'number',\n  boolean = 'boolean',\n  object = 'object',\n\n  arrayString = 'arrayString',\n  arrayNumber = 'arrayNumber',\n  arrayBoolean = 'arrayBoolean',\n  arrayObject = 'arrayObject',\n  arrayAny = 'arrayAny',\n  any \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nrkflowIOValueTypeEnum.arrayObject]: WorkflowIOValueTypeEnum.arrayObject,\n  [WorkflowIOValueTypeEnum.chatHistory]: WorkflowIOValueTypeEnum.arrayObject,\n  [WorkflowIOValueTypeEnum.datasetQuote]: WorkflowIOValueTypeEnum.arrayObject,\n  [WorkflowIOValueTypeEnum.dynamic]: WorkflowIOValueTypeEnum.arrayObject,\n  [WorkflowIOValueTypeEnum.selectDataset]: WorkflowIOValueTypeEnum.arrayObject,\n  [WorkflowIOValueTypeEnum.selectApp]: WorkflowIOValueTypeEnum.arrayObject,\n  [WorkflowIOValueTypeEnum.arrayAny]: WorkflowIOValueTypeEnum.arrayAny,\n  [WorkflowIOValueTypeEnum.any]: WorkflowIOValueTypeEnum.arrayAny\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/utils.ts\n\n```text\nimport {\n  chatHistoryValueDesc,\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from './node/constant';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  VariableInputEnum,\n  variableMap,\n  VARIABLE_NODE_ID,\n  NodeOutputKeyEnum,\n  textInputVariableValueTypes\n} from './constants';\nimport {\n  type FlowNodeInputItemType,\n  type FlowNodeOutputItemType,\n  type ReferenceArrayValueType,\n  type ReferenceItemValueType\n} from './type/io';\nimport type { NodeToolConfigType, StoreNodeItemType } from './type/node';\nimport type {\n  VariableItemType,\n  AppTTSConfigType,\n  AppW\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nremoveUnauthModels = async ({\n  modules,\n  allowedModels = new Set()\n}: {\n  modules: AppSchemaType['modules'];\n  allowedModels?: Set<string>;\n}) => {\n  if (modules) {\n    modules.forEach((module) => {\n      module.inputs.forEach((input) => {\n        if (input.key === 'model') {\n          // 如果是引用类型（selectedTypeIndex 不为 0 或 value 是数组），跳过检查\n          if (input.selectedTypeIndex !== 0 || Array.isArray(input.value)) {\n            return;\n          }\n          if (!allowedModels.has(input.value)) {\n            input.value = undefined;\n          }\n        }\n      });\n    });\n  }\n  return modules;\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/type/node.ts\n\n```text\nimport { FlowNodeTypeEnum, NodeColorSchemaEnum } from '../node/constant';\nimport { FlowNodeInputItemTypeSchema, FlowNodeOutputItemTypeSchema } from './io';\nimport { HttpToolConfigTypeSchema } from '../../app/tool/httpTool/type';\nimport { McpToolConfigSchema } from '../../app/tool/mcpTool/type';\nimport { ParentIdSchema } from '../../../common/parentFolder/type';\nimport { InteractiveNodeResponseTypeSchema } from '../template/system/interactive/type';\nimport { StoreSecretValueTypeSchema } from '../../../common/secret/type';\nimport { PluginStatusSchema } from '../../plugin/type';\nimport { SourceMe\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n\n      showResult: BoolSchema.optional(),\n      response: z.any().optional(),\n      isExpired: BoolSchema.optional(),\n      interactiveResponse: InteractiveNodeResponseTypeSchema.optional()\n    })\n    .optional(),\n  isFolded: BoolSchema.optional()\n});\nexport type FlowNodeItemType = z.infer<typeof FlowNodeItemSchema>;\n\n// store node type\nexport const StoreNodeItemTypeSchema = FlowNodeCommonTypeSchema.extend({\n  nodeId: z.string(),\n  position: z\n    .object({\n      x: NumSchema,\n      y: NumSchema\n    })\n    .optional()\n});\nexport type StoreNodeItemType = z.infer<typeof StoreNodeItemTypeSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/type/edge.ts\n\n```text\nimport z from 'zod';\n\nexport const StoreEdgeItemTypeSchema = z.object({\n  source: z.string().meta({\n    description: '连线起点节点 ID'\n  }),\n  sourceHandle: z.string().meta({\n    description: '连线起点输出桩 ID'\n  }),\n  target: z.string().meta({\n    description: '连线终点节点 ID'\n  }),\n  targetHandle: z.string().meta({\n    description: '连线终点输入桩 ID'\n  })\n});\nexport type StoreEdgeItemType = z.infer<typeof StoreEdgeItemTypeSchema>;\n\nexport const RuntimeEdgeItemTypeSchema = StoreEdgeItemTypeSchema.extend({\n  status: z.enum(['waiting', 'active', 'skipped'])\n});\nexport type RuntimeEdgeItemType = z.infer<typeof RuntimeEdgeItemTypeSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/type/io.ts\n\n```text\nimport { LLMModelItemSchema } from '../../ai/model.schema';\nimport { WorkflowIOValueTypeEnum, NodeInputKeyEnum, NodeOutputKeyEnum } from '../constants';\nimport { FlowNodeInputTypeEnum, FlowNodeOutputTypeEnum } from '../node/constant';\nimport { SecretValueTypeSchema } from '../../../common/secret/type';\nimport z from 'zod';\nimport { BoolSchema, IntSchema, NumSchema } from '../../../common/zod';\n\n/* Dataset node */\nexport const SelectedDatasetSchema = z.object({\n  datasetId: z.string().meta({\n    description: '可选知识库 ID'\n  }),\n  avatar: z.string().meta({\n    description: '可选知识库头像'\n  }),\n  name: z\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nSchema>;\nexport const ReferenceArrayValueTypeSchema = z.array(ReferenceItemValueTypeSchema);\nexport type ReferenceArrayValueType = z.infer<typeof ReferenceArrayValueTypeSchema>;\nexport const ReferenceValueTypeSchema = z.union([\n  ReferenceItemValueTypeSchema,\n  ReferenceArrayValueTypeSchema\n]);\nexport type ReferenceValueType = z.infer<typeof ReferenceValueTypeSchema>;\n\n/* http node */\nexport const HttpParamAndHeaderItemTypeSchema = z.object({\n  key: z.string(),\n  type: z.string(),\n  value: z.string()\n});\nexport type HttpParamAndHeaderItemType = z.infer<typeof HttpParamAndHeaderItemTypeSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/type/index.ts\n\n```text\nimport { StoreEdgeItemTypeSchema } from './edge';\nimport { AppChatConfigTypeSchema } from '../../app/type';\nimport { ParentIdSchema } from '../../../common/parentFolder/type';\nimport { AppTypeEnum } from '../../app/constants';\nimport { StoreNodeItemTypeSchema } from './node';\nimport { I18nStringSchema } from '../../../common/i18n/type';\nimport z from 'zod';\n\nexport const WorkflowTemplateBasicTypeSchema = z.object({\n  nodes: z.array(StoreNodeItemTypeSchema),\n  edges: z.array(StoreEdgeItemTypeSchema),\n  chatConfig: AppChatConfigTypeSchema.optional()\n});\nexport type WorkflowTemplateBasicType = z.\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nstring()),\n  type: z.enum([AppTypeEnum.simple, AppTypeEnum.workflow, AppTypeEnum.workflowTool])\n});\nexport type TemplateMarketItemType = z.infer<typeof TemplateMarketItemTypeSchema>;\n\n// template market list\nexport const TemplateMarketListItemTypeSchema = z.object({\n  id: z.string(),\n  name: z.string(),\n  intro: z.string().optional(),\n  author: z.string().optional(),\n  tags: z.array(z.string()),\n  type: z.enum([AppTypeEnum.simple, AppTypeEnum.workflow, AppTypeEnum.workflowTool]),\n  avatar: z.string()\n});\nexport type TemplateMarketListItemType = z.infer<typeof TemplateMarketListItemTypeSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/constants.ts\n\n```text\nimport { AiChatModule } from './system/aiChat';\nimport { AssignedAnswerModule } from './system/assignedAnswer';\nimport { ClassifyQuestionModule } from './system/classifyQuestion/index';\nimport { ContextExtractModule } from './system/contextExtract/index';\nimport { DatasetConcatModule } from './system/datasetConcat';\nimport { DatasetSearchModule } from './system/datasetSearch';\nimport { EmptyNode } from './system/emptyNode';\nimport { HttpNode468 } from './system/http468';\nimport { PluginConfigNode } from './system/pluginConfig';\nimport { SystemConfigNode } from './system/systemConfig';\nimport {\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\ntNode\n];\n/* plugin flow module templates */\nexport const pluginSystemModuleTemplates: FlowNodeTemplateType[] = [\n  PluginConfigNode,\n  PluginInputModule,\n  PluginOutputModule,\n  ...systemNodes\n];\n\n/* all module */\nexport const moduleTemplatesFlat: FlowNodeTemplateType[] = [\n  ...appSystemModuleTemplates.concat(\n    pluginSystemModuleTemplates.filter(\n      (item) => !appSystemModuleTemplates.find((app) => app.id === item.id)\n    )\n  ),\n  EmptyNode,\n  RunPluginModule,\n  RunAppNode,\n  RunAppModule,\n  LoopNode,\n  LoopStartNode,\n  LoopEndNode,\n  LoopRunStartNode,\n  RunToolNode,\n  RunToolSetNode\n];\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/input.ts\n\n```text\nimport { NodeInputKeyEnum } from '../constants';\nimport { FlowNodeInputTypeEnum } from '../node/constant';\nimport { WorkflowIOValueTypeEnum } from '../constants';\nimport { chatNodeSystemPromptTip, systemPromptTip } from './tip';\nimport { type FlowNodeInputItemType } from '../type/io';\nimport { i18nT } from '../../../common/i18n/utils';\n\nexport const Input_Template_History: FlowNodeInputItemType = {\n  key: NodeInputKeyEnum.history,\n  renderTypeList: [FlowNodeInputTypeEnum.numberInput, FlowNodeInputTypeEnum.reference],\n  valueType: WorkflowIOValueTypeEnum.chatHistory, // Array / Number\n  label: \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nl: '',\n  value: 500\n};\nexport const Input_Template_NESTED_NODE_OFFSET: FlowNodeInputItemType = {\n  key: NodeInputKeyEnum.nestedNodeInputHeight,\n  renderTypeList: [FlowNodeInputTypeEnum.hidden],\n  valueType: WorkflowIOValueTypeEnum.number,\n  label: '',\n  value: 320\n};\n\nexport const Input_Template_Stream_MODE: FlowNodeInputItemType = {\n  key: NodeInputKeyEnum.forbidStream,\n  renderTypeList: [FlowNodeInputTypeEnum.switch],\n  valueType: WorkflowIOValueTypeEnum.boolean,\n  label: i18nT('workflow:template.forbid_stream'),\n  description: i18nT('workflow:template.forbid_stream_desc'),\n  value: false\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/output.ts\n\n```text\nimport type { FlowNodeOutputItemType } from '../type/io';\nimport { NodeOutputKeyEnum } from '../constants';\nimport { FlowNodeOutputTypeEnum } from '../node/constant';\nimport { WorkflowIOValueTypeEnum } from '../constants';\nimport { i18nT } from '../../../common/i18n/utils';\n\nexport const Output_Template_AddOutput: FlowNodeOutputItemType = {\n  id: NodeOutputKeyEnum.addOutputParam,\n  key: NodeOutputKeyEnum.addOutputParam,\n  type: FlowNodeOutputTypeEnum.dynamic,\n  valueType: WorkflowIOValueTypeEnum.dynamic,\n  label: '',\n  customFieldConfig: {\n    selectValueTypeList: Object.values(WorkflowIOValueTypeEnum),\n    showDescription: false,\n    showDefaultValue: false\n  }\n};\n\nexport const Output_Template_Error_Message: FlowNodeOutputItemType = {\n  id: NodeOutputKeyEnum.errorText,\n  key: NodeOutputKeyEnum.errorText,\n  type: FlowNodeOutputTypeEnum.error,\n  valueType: WorkflowIOValueTypeEnum.string,\n  label: i18nT('workflow:error_text')\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/tip.ts\n\n```text\nimport { i18nT } from '../../../common/i18n/utils';\n\nexport const chatNodeSystemPromptTip = i18nT('common:core.app.tip.chatNodeSystemPromptTip');\nexport const systemPromptTip = i18nT('common:core.app.tip.systemPromptTip');\n```\n\n\n## FastGPT-main/projects/app/src/pageComponents/dashboard/agent/utils/appTemplateParse.ts\n\n```text\nimport { AppTypeEnum } from '@fastgpt/global/core/app/constants';\nimport { getAppType, getDefaultAppForm } from '@fastgpt/global/core/app/utils';\nimport type { AppFormEditFormType } from '@fastgpt/global/core/app/formEdit/type';\nimport { AppFormEditFormV1TypeSchema } from '@fastgpt/global/core/app/formEdit/type';\nimport type { StoreNodeItemType } from '@fastgpt/global/core/workflow/type/node';\nimport type { StoreEdgeItemType } from '@fastgpt/global/core/workflow/type/edge';\nimport type { AppChatConfigType } from '@fastgpt/global/core/app/type';\nimport { form2AppWorkflow } from '@/pageComponent\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n/**\n * 解析应用详情内的 JSON 导入配置。\n *\n * 详情页导入只允许覆盖当前应用同类型的编排配置，避免普通工作流与插件工作流\n * 互相导入后缺少各自的入口节点。导出的 `name`、`intro` 等应用元信息只用于\n * 工作台新建应用，详情内导入时会忽略。\n */\nexport const parseWorkflowImportConfig = ({\n  config,\n  appType: expectedAppType = AppTypeEnum.workflow,\n  t\n}: {\n  config: unknown;\n  appType?: AppTypeEnum.workflow | AppTypeEnum.workflowTool;\n  t: any;\n}) => {\n  const scene: JsonImportModalScene =\n    expectedAppType === AppTypeEnum.workflowTool ? 'tool' : 'agent';\n  const { workflow } = parseAppImportConfig({\n    config,\n    t,\n    resolveScene: scene,\n    expectedAppType\n  });\n\n  return workflow;\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/abandoned/loop/index.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../../constants';\nimport { i18nT } from '../../../../../../common/i18n/utils';\nimport {\n  Input_Template_Children_Node_List,\n  Input_Template_NESTED_NODE_OFFSET,\n  Input_Template_Node_Height,\n  Input_Template_Node_Width\n} from '../../../input';\nimport { PluginStatusEnum } from '../../../../../plugin\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nerTypeList: [FlowNodeInputTypeEnum.reference],\n      valueType: WorkflowIOValueTypeEnum.arrayAny,\n      required: true,\n      label: i18nT('workflow:loop_input_array'),\n      value: []\n    },\n    Input_Template_Children_Node_List,\n    Input_Template_Node_Width,\n    Input_Template_Node_Height,\n    Input_Template_NESTED_NODE_OFFSET\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.nestedArrayResult,\n      key: NodeOutputKeyEnum.nestedArrayResult,\n      label: i18nT('workflow:loop_result'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.arrayAny\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/abandoned/runApp/index.ts\n\n```text\nimport {\n  chatHistoryValueDesc,\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../../../constants';\nimport { Input_Template_History, Input_Template_UserChatInput } from '../../../input';\nimport { i18nT } from '../../../../../../common/i18n/utils';\n\nexport const RunAppModule: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.runApp,\n  templateType: FlowNodeTe\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n label: i18nT('workflow:new_context'),\n      description: i18nT('workflow:append_application_reply_to_history_as_new_context'),\n      valueType: WorkflowIOValueTypeEnum.chatHistory,\n      valueDesc: chatHistoryValueDesc,\n      required: true,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    {\n      id: NodeOutputKeyEnum.answerText,\n      key: NodeOutputKeyEnum.answerText,\n      label: i18nT('workflow:reply_text'),\n      description: i18nT('workflow:trigger_after_application_completion'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/abandoned/runApp/type.ts\n\n```text\nexport type SelectAppItemType = {\n  id: string;\n  // name: string;\n  // logo?: string;\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/agent/index.ts\n\n```text\nimport {\n  datasetSelectValueDesc,\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum\n} from '../../../constants';\nimport {\n  Input_Template_SettingAiModel,\n  Input_Template_System_Prompt,\n  Input_Template_UserChatInput\n} from '../../input';\nimport { chatNodeSystemPromptTip, systemPromptTip } from '../../tip';\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport { I\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n },\n    {\n      key: NodeInputKeyEnum.authTmbId,\n      renderTypeList: [FlowNodeInputTypeEnum.hidden],\n      label: '',\n      valueType: WorkflowIOValueTypeEnum.boolean,\n      value: false\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.answerText,\n      key: NodeOutputKeyEnum.answerText,\n      label: i18nT('common:core.module.output.label.Ai response content'),\n      description: i18nT('common:core.module.output.description.Ai response content'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    Output_Template_Error_Message\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/aiChat/index.ts\n\n```text\nimport {\n  chatHistoryValueDesc,\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../../constants';\nimport {\n  Input_Template_SettingAiModel,\n  Input_Template_Dataset_Quote,\n  Input_Template_History,\n  Input_Template_System_Prompt,\n  Input_Template_UserChatInput,\n  Input_Template_File_Link\n} from '../../input';\nimport { i18nT } from '../../../../../common/i18n/util\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nutputTypeEnum.static\n    },\n    {\n      id: NodeOutputKeyEnum.reasoningText,\n      key: NodeOutputKeyEnum.reasoningText,\n      required: false,\n      label: i18nT('workflow:reasoning_content'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static,\n      invalid: true,\n      invalidCondition: ({ inputs, llmModelMap }) => {\n        const model = inputs.find((item) => item.key === NodeInputKeyEnum.aiModel)?.value;\n        const modelItem = llmModelMap[model];\n        return modelItem?.reasoning !== true;\n      }\n    },\n    Output_Template_Error_Message\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/aiChat/type.ts\n\n```text\nexport type AiChatQuoteRoleType = 'user' | 'system';\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/assignedAnswer.ts\n\n```text\nimport { FlowNodeInputTypeEnum, FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const AssignedAnswerModule: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.answerNode,\n  templateType: FlowNodeTemplateTypeEnum.tools,\n  flowNodeType: FlowNodeTypeEnum.answerNode,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/reply',\n  avatarLinea\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nly'),\n  courseUrl: '/guide/build/workflow/nodes/reply',\n  isTool: true,\n  inputs: [\n    {\n      key: NodeInputKeyEnum.answerText,\n      renderTypeList: [FlowNodeInputTypeEnum.textarea, FlowNodeInputTypeEnum.reference],\n      valueType: WorkflowIOValueTypeEnum.any,\n      required: true,\n      isRichText: false,\n      maxLength: 100000,\n      label: i18nT('common:core.module.input.label.Response content'),\n      description: i18nT('common:core.module.input.description.Response content'),\n      placeholder: i18nT('common:core.module.input.description.Response content')\n    }\n  ],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/classifyQuestion/index.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  FlowNodeTemplateTypeEnum,\n  NodeOutputKeyEnum\n} from '../../../constants';\nimport {\n  Input_Template_SelectAIModel,\n  Input_Template_History,\n  Input_Template_UserChatInput\n} from '../../input';\nimport { Input_Template_System_Prompt } from '../../input';\nimport { i18nT } from '../../../../../common/i18n/utils';\n\nexport const ClassifyQuestionModule: FlowNodeTemplat\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nlueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      value: [\n        {\n          value: 'Greeting',\n          key: 'wqre'\n        },\n        {\n          value: 'Question regarding xxx',\n          key: 'sdfa'\n        },\n        {\n          value: 'Other Questions',\n          key: 'agex'\n        }\n      ]\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.cqResult,\n      key: NodeOutputKeyEnum.cqResult,\n      required: true,\n      label: i18nT('workflow:classification_result'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/classifyQuestion/type.ts\n\n```text\nimport z from 'zod';\n\nexport const ClassifyQuestionAgentItemSchema = z\n  .object({\n    value: z.string().meta({ description: '分类值' }),\n    key: z.string().meta({ description: '分类键' })\n  })\n  .meta({ description: '分类问题Agent项' });\nexport type ClassifyQuestionAgentItemType = z.infer<typeof ClassifyQuestionAgentItemSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/comment.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../constants';\n\nexport const CommentNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.comment,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.comment,\n  showSourceHandle: false,\n  showTargetHandle: false,\n  avatar: '',\n  name: '',\n  intro: '',\n  version: '4811',\n  inputs: [\n    {\n      key: NodeInputKeyEnum.commentText,\n      renderTypeList: [],\n      valueType: WorkflowIOValueTypeEnum.string,\n      label: '',\n      value: ''\n    },\n    {\n      key: NodeInputKeyEnum.commentSize,\n      renderTypeList: [],\n      valueType: WorkflowIOValueTypeEnum.object,\n      label: '',\n      value: {\n        width: 240,\n        height: 140\n      }\n    }\n  ],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/contextExtract/index.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../../constants';\nimport { Input_Template_SelectAIModel, Input_Template_History } from '../../input';\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport { Output_Template_Error_Message } from '../../output';\n\nexport const ContextExtractModule: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.con\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n'),\n      required: true,\n      description: i18nT('workflow:full_field_extraction_description'),\n      valueType: WorkflowIOValueTypeEnum.boolean,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    {\n      id: NodeOutputKeyEnum.contextExtractFields,\n      key: NodeOutputKeyEnum.contextExtractFields,\n      label: i18nT('workflow:complete_extraction_result'),\n      required: true,\n      description: i18nT('workflow:complete_extraction_result_description'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    Output_Template_Error_Message\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/contextExtract/type.ts\n\n```text\nimport type { WorkflowIOValueTypeEnum } from '../../../constants';\n\nexport type ContextExtractAgentItemType = {\n  valueType:\n    | WorkflowIOValueTypeEnum.string\n    | WorkflowIOValueTypeEnum.number\n    | WorkflowIOValueTypeEnum.boolean\n    | WorkflowIOValueTypeEnum.arrayString\n    | WorkflowIOValueTypeEnum.arrayNumber\n    | WorkflowIOValueTypeEnum.arrayBoolean;\n  desc: string;\n  key: string;\n  required: boolean;\n  defaultValue?: string;\n  enum?: string;\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/customFeedback.ts\n\n```text\nimport { FlowNodeInputTypeEnum, FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const CustomFeedbackNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.customFeedback,\n  templateType: FlowNodeTemplateTypeEnum.other,\n  flowNodeType: FlowNodeTypeEnum.customFeedback,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/customFeedback',\n  avatarLinear: 'core/workflow/template/customFeedbackLinear',\n  colorSchema: 'yellowGreen',\n  name: i18nT('workflow:custom_feedback'),\n  intro: i18nT('workflow:intro_custom_feedback'),\n  courseUrl: '/guide/build/workflow/nodes/custom_feedback',\n  inputs: [\n    {\n      key: NodeInputKeyEnum.textareaInput,\n      renderTypeList: [FlowNodeInputTypeEnum.textarea, FlowNodeInputTypeEnum.reference],\n      valueType: WorkflowIOValueTypeEnum.string,\n      required: true,\n      label: i18nT('workflow:feedback_text')\n    }\n  ],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/datasetConcat.ts\n\n```text\nimport {\n  datasetQuoteValueDesc,\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { getNanoid } from '../../../../common/string/tools';\nimport { type FlowNodeInputItemType } from '../../type/io';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const getOneQuoteInputTemplate = ({\n  key = getNanoid(),\n  index\n}: {\n  key?: string;\n  ind\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\ns'),\n\n      value: 3000,\n      valueType: WorkflowIOValueTypeEnum.number\n    },\n    {\n      key: NodeInputKeyEnum.datasetQuoteList,\n      renderTypeList: [FlowNodeInputTypeEnum.custom],\n      label: ''\n    }\n    // getOneQuoteInputTemplate({ key: defaultQuoteKey, index: 1 })\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.datasetQuoteQA,\n      key: NodeOutputKeyEnum.datasetQuoteQA,\n      label: i18nT('common:core.module.Dataset quote.label'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.datasetQuote,\n      valueDesc: datasetQuoteValueDesc\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/datasetSearch.ts\n\n```text\nimport {\n  datasetQuoteValueDesc,\n  datasetSelectValueDesc,\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { Input_Template_UserChatInput } from '../input';\nimport { DatasetSearchModeEnum } from '../../../dataset/constants';\nimport { i18nT } from '../../../../common/i18n/utils';\nimport { Output_Template_Error_Message } from '../output';\n\nexport co\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nbel: i18nT('workflow:collection_metadata_filter'),\n\n      valueType: WorkflowIOValueTypeEnum.string,\n      isPro: true,\n      description: i18nT('workflow:filter_description')\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.datasetQuoteQA,\n      key: NodeOutputKeyEnum.datasetQuoteQA,\n      label: i18nT('common:core.module.Dataset quote.label'),\n      description: i18nT('workflow:special_array_format'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.datasetQuote,\n      valueDesc: datasetQuoteValueDesc\n    },\n    Output_Template_Error_Message\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/emptyNode.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\n\nexport const EmptyNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.emptyNode,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.emptyNode,\n  showSourceHandle: false,\n  showTargetHandle: false,\n  avatar: '',\n  name: '',\n  intro: '',\n  version: '481',\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/http468.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  ContentTypes,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { Input_Template_DynamicInput } from '../input';\nimport { Output_Template_AddOutput } from '../output';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const HttpNode468: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.httpRequest468,\n  templateType: FlowNodeTem\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nkflowIOValueTypeEnum.any,\n      type: FlowNodeOutputTypeEnum.static\n    },\n\n    {\n      id: NodeOutputKeyEnum.httpRawError,\n      key: NodeOutputKeyEnum.httpRawError,\n      label: i18nT('workflow:http_full_error'),\n      description: i18nT('workflow:http_full_error_description'),\n      valueType: WorkflowIOValueTypeEnum.object,\n      type: FlowNodeOutputTypeEnum.error\n    },\n    {\n      id: NodeOutputKeyEnum.error,\n      key: NodeOutputKeyEnum.error,\n      label: i18nT('workflow:error_text'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.error\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/ifElse/constant.ts\n\n```text\nimport { i18nT } from '../../../../../common/i18n/utils';\n\nexport enum VariableConditionEnum {\n  equalTo = 'equalTo',\n  notEqual = 'notEqual',\n  isEmpty = 'isEmpty',\n  isNotEmpty = 'isNotEmpty',\n  include = 'include',\n  notInclude = 'notInclude',\n  startWith = 'startWith',\n  endWith = 'endWith',\n\n  reg = 'reg',\n\n  greaterThan = 'greaterThan',\n  greaterThanOrEqualTo = 'greaterThanOrEqualTo',\n  lessThan = 'lessThan',\n  lessThanOrEqualTo = 'lessThanOrEqualTo',\n\n  lengthEqualTo = 'lengthEqualTo',\n  lengthNotEqualTo = 'lengthNotEqualTo',\n  lengthGreaterThan = 'lengthGreaterThan',\n  lengthGreaterTha\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\now:length_less_than_or_equal_to'),\n    value: VariableConditionEnum.lengthLessThanOrEqualTo\n  }\n];\nexport const renderNumberConditionList = new Set<VariableConditionEnum>([\n  VariableConditionEnum.greaterThan,\n  VariableConditionEnum.greaterThanOrEqualTo,\n  VariableConditionEnum.lessThan,\n  VariableConditionEnum.lessThanOrEqualTo,\n  VariableConditionEnum.lengthEqualTo,\n  VariableConditionEnum.lengthNotEqualTo,\n  VariableConditionEnum.lengthGreaterThan,\n  VariableConditionEnum.lengthGreaterThanOrEqualTo,\n  VariableConditionEnum.lengthLessThan,\n  VariableConditionEnum.lengthLessThanOrEqualTo\n]);\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/ifElse/index.ts\n\n```text\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\n\nexport const IfElseNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.ifElseNode,\n  templateType: FlowNodeTemplateTypeEnum.tools,\n  flowNodeType: FlowNodeTypeEnum.ifElseNode,\n  showSourceHandle: false,\n  showTargetHandle: true,\n \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n valueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      value: [\n        {\n          condition: 'AND', // AND, OR\n          list: [\n            {\n              variable: undefined,\n              condition: undefined,\n              value: undefined,\n              valueType: 'input'\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.ifElseResult,\n      key: NodeOutputKeyEnum.ifElseResult,\n      label: i18nT('workflow:judgment_result'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/ifElse/type.ts\n\n```text\nimport type { ReferenceItemValueType } from '../../../type/io';\nimport type { VariableConditionEnum } from './constant';\n\nexport type IfElseConditionType = 'AND' | 'OR';\nexport type ConditionListItemType = {\n  variable?: ReferenceItemValueType;\n  condition?: VariableConditionEnum;\n  value?: string | ReferenceItemValueType;\n  valueType?: 'input' | 'reference';\n};\nexport type IfElseListItemType = {\n  condition: IfElseConditionType;\n  list: ConditionListItemType[];\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/interactive/constants.ts\n\n```text\nimport type { InteractiveNodeResponseType } from './type';\n\nexport const isChildInteractive = (type: InteractiveNodeResponseType['type']) => {\n  if (\n    type === 'childrenInteractive' ||\n    type === 'toolChildrenInteractive' ||\n    type === 'loopInteractive' ||\n    type === 'loopRunInteractive'\n  ) {\n    return true;\n  }\n  return false;\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/interactive/formInput.ts\n\n```text\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\n\nexport const FormInputNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.formInput,\n  templateType: FlowNodeTemplateTypeEnum.interactive,\n  flowNodeType: FlowNodeTypeEnum.formInput,\n  showSourceHandle: true,\n  showTargetHandle: t\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nnT('app:workflow.form_input_description_placeholder')\n    },\n    {\n      key: NodeInputKeyEnum.userInputForms,\n      renderTypeList: [FlowNodeInputTypeEnum.custom],\n      valueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      value: []\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.formInputResult,\n      key: NodeOutputKeyEnum.formInputResult,\n      required: true,\n      label: i18nT('workflow:form_input_result'),\n      description: i18nT('workflow:form_input_result_tip'),\n      valueType: WorkflowIOValueTypeEnum.object,\n      type: FlowNodeOutputTypeEnum.static\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/interactive/type.ts\n\n```text\nimport { NodeOutputItemSchema } from '../../../runtime/type';\nimport { FlowNodeInputTypeEnum } from '../../../../../core/workflow/node/constant';\nimport { WorkflowIOValueTypeEnum } from '../../../../../core/workflow/constants';\nimport { AppFileSelectConfigTypeSchema } from '../../../../app/type/config.schema';\nimport { RuntimeEdgeItemTypeSchema } from '../../../type/edge';\nimport z from 'zod';\nimport { ChatCompletionMessageParamSchema } from '../../../../ai/llm/type';\n\nexport const InteractiveBasicTypeSchema = z.object({\n  entryNodeIds: z.array(z.string()),\n  interactiveId: z.string().optional\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nhema,\n    ChildrenInteractiveSchema,\n    ToolCallChildrenInteractiveSchema,\n    LoopInteractiveSchema,\n    LoopRunInteractiveSchema,\n    PaymentPauseInteractiveSchema,\n    AgentPlanAskQueryInteractiveSchema\n  ]),\n  z.object({\n    planId: z.string().optional()\n  })\n);\nexport type InteractiveNodeResponseType = z.infer<typeof InteractiveNodeResponseTypeSchema>;\n\nexport const WorkflowInteractiveResponseTypeSchema = z.intersection(\n  InteractiveBasicTypeSchema,\n  InteractiveNodeResponseTypeSchema\n);\nexport type WorkflowInteractiveResponseType = z.infer<typeof WorkflowInteractiveResponseTypeSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/interactive/userSelect.ts\n\n```text\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\n\nexport const UserSelectNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.userSelect,\n  templateType: FlowNodeTemplateTypeEnum.interactive,\n  flowNodeType: FlowNodeTypeEnum.userSelect,\n  showSourceHandle: false,\n  showTargetHandl\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nEnum.userSelectOptions,\n      renderTypeList: [FlowNodeInputTypeEnum.custom],\n      valueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      value: [\n        {\n          value: 'Confirm',\n          key: 'option1'\n        },\n        {\n          value: 'Cancel',\n          key: 'option2'\n        }\n      ]\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.selectResult,\n      key: NodeOutputKeyEnum.selectResult,\n      required: true,\n      label: i18nT('app:workflow.select_result'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/loop/loopEnd.ts\n\n```text\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport { FlowNodeInputTypeEnum, FlowNodeTypeEnum } from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\n\nexport const LoopEndNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.nestedEnd,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.nestedEnd,\n  showSourceHandle: false,\n  showTargetHandle: true,\n  unique: true,\n  forbidDelete: true,\n  avatar: 'core/workflow/template/loopEnd',\n  avatarLinear: 'core/workflow/template/loopEndLinear',\n  colorSchema: 'violetDeep',\n  name: i18nT('workflow:loop_end'),\n  showStatus: false,\n  inputs: [\n    {\n      key: NodeInputKeyEnum.nestedEndInput,\n      renderTypeList: [FlowNodeInputTypeEnum.reference],\n      valueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      required: true,\n      value: []\n    }\n  ],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/loop/loopStart.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\n\nexport const LoopStartNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.nestedStart,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.nestedStart,\n  showSourceHandle: true,\n  showTargetHandl\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nidden],\n      valueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      required: true,\n      value: ''\n    },\n    {\n      key: NodeInputKeyEnum.nestedStartIndex,\n      renderTypeList: [FlowNodeInputTypeEnum.hidden],\n      valueType: WorkflowIOValueTypeEnum.number,\n      label: i18nT('workflow:Array_element_index')\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.nestedStartIndex,\n      key: NodeOutputKeyEnum.nestedStartIndex,\n      label: i18nT('workflow:Array_element_index'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.number\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/loopRun/loopRun.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  Input_Template_Children_Node_List,\n  Input_Template_NESTED_NODE_OFFSET,\n  Input_Template_Node_Height,\n  Input_Template_Node_Width\n} from '../../input';\n\nexport enum LoopRunModeEnum {\n  array = 'array',\n  conditional = 'con\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nse,\n      customInputConfig: {\n        selectValueTypeList: Object.values(WorkflowIOValueTypeEnum),\n        showDescription: false,\n        showDefaultValue: false,\n        hideBottomDivider: true\n      }\n    },\n    Input_Template_Children_Node_List,\n    Input_Template_Node_Width,\n    Input_Template_Node_Height,\n    Input_Template_NESTED_NODE_OFFSET\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.errorText,\n      key: NodeOutputKeyEnum.errorText,\n      label: i18nT('workflow:error_text'),\n      type: FlowNodeOutputTypeEnum.error,\n      valueType: WorkflowIOValueTypeEnum.string\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/loopRun/loopRunBreak.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport { FlowNodeTemplateTypeEnum } from '../../../constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\n\nexport const LoopRunBreakNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.loopRunBreak,\n  templateType: FlowNodeTemplateTypeEnum.tools,\n  flowNodeType: FlowNodeTypeEnum.loopRunBreak,\n  showSourceHandle: false,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/loopRunBreak',\n  avatarLinear: 'core/workflow/template/loopRunBreakLinear',\n  colorSchema: 'loopRun',\n  name: i18nT('workflow:loop_run_break'),\n  intro: i18nT('workflow:loop_run_break_tip'),\n  showStatus: false,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/loopRun/loopRunStart.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport { LoopRunModeEnum } from './loopRun';\n\nexport const LoopRunStartNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.loopRunStart,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.loopRun\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n,\n    {\n      id: NodeOutputKeyEnum.currentItem,\n      key: NodeOutputKeyEnum.currentItem,\n      label: i18nT('workflow:current_item'),\n      description: i18nT('workflow:current_item_desc'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.any\n    },\n    {\n      id: NodeOutputKeyEnum.currentIteration,\n      key: NodeOutputKeyEnum.currentIteration,\n      label: i18nT('workflow:current_iteration'),\n      description: i18nT('workflow:current_iteration_desc'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.number\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/parallelRun/parallelRun.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  Input_Template_Children_Node_List,\n  Input_Template_NESTED_NODE_OFFSET,\n  Input_Template_Node_Height,\n  Input_Template_Node_Width\n} from '../../input';\n\nexport const ParallelRunNode: FlowNodeTemplateType = {\n  id: FlowNode\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nm.parallelFullResults,\n      key: NodeOutputKeyEnum.parallelFullResults,\n      label: i18nT('workflow:parallel_full_results'),\n      description: i18nT('workflow:parallel_full_results_desc'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.arrayObject\n    },\n    {\n      id: NodeOutputKeyEnum.parallelStatus,\n      key: NodeOutputKeyEnum.parallelStatus,\n      label: i18nT('workflow:parallel_status'),\n      description: i18nT('workflow:parallel_status_desc'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.string\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/pluginConfig.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const PluginConfigNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.pluginConfig,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.pluginConfig,\n  showSourceHandle: false,\n  showTargetHandle: false,\n  avatar: 'core/workflow/template/systemConfig',\n  avatarLinear: 'core/workflow/template/systemConfigLinear',\n  colorSchema: 'pink',\n  name: i18nT('workflow:template.system_config'),\n  intro: '',\n  unique: true,\n  forbidDelete: true,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/pluginInput.ts\n\n```text\nimport { i18nT } from '../../../../common/i18n/utils';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\n\nexport const PluginInputModule: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.pluginInput,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.pluginInput,\n  showSourceHandle: true,\n  showTargetHandle: false,\n  unique: true,\n  forbidDelete: true,\n  avatar: 'core/workflow/template/workflowStart',\n  avatarLinear: 'core/workflow/template/workflowStartLinear',\n  colorSchema: 'blue',\n  name: i18nT('workflow:plugin_input'),\n  intro: i18nT('workflow:intro_plugin_input'),\n  showStatus: false,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/pluginOutput.ts\n\n```text\nimport { i18nT } from '../../../../common/i18n/utils';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\n\nexport const PluginOutputModule: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.pluginOutput,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.pluginOutput,\n  showSourceHandle: false,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/pluginOutput',\n  avatarLinear: 'core/workflow/template/pluginOutputLinear',\n  colorSchema: 'blue',\n  name: i18nT('workflow:template.plugin_output'),\n  intro: i18nT('workflow:intro_custom_plugin_output'),\n  showStatus: false,\n  unique: true,\n  forbidDelete: true,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/queryExtension.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport {\n  Input_Template_History,\n  Input_Template_UserChatInput,\n  Input_Template_SelectAIModel\n} from '../input';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const AiQueryExtension: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.queryExtension,\n  templateType: FlowNodeTemplate\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nEnum.string,\n      description: i18nT('common:core.app.edit.Query extension background tip'),\n      placeholder: i18nT('common:core.module.QueryExtension.placeholder')\n    },\n    Input_Template_History,\n    Input_Template_UserChatInput\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.text,\n      key: NodeOutputKeyEnum.text,\n      label: i18nT('common:core.module.output.label.query extension result'),\n      description: i18nT('common:core.module.output.description.query extension result'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/readFiles/index.tsx\n\n```text\nimport { i18nT } from '../../../../../common/i18n/utils';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport { Output_Template_Error_Message } from '../../output';\n\nexport const ReadFilesNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.readFiles,\n  templateType: FlowNodeTemplateTypeEnum.tools,\n  flowNodeType: FlowNodeTypeEnum.re\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nt,\n      key: NodeOutputKeyEnum.text,\n      label: i18nT('app:workflow.read_files_result'),\n      description: i18nT('app:workflow.read_files_result_desc'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    {\n      id: NodeOutputKeyEnum.rawResponse,\n      key: NodeOutputKeyEnum.rawResponse,\n      label: i18nT('workflow:raw_response'),\n      description: i18nT('workflow:tool_raw_response_description'),\n      valueType: WorkflowIOValueTypeEnum.arrayObject,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    Output_Template_Error_Message\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/readFiles/type.ts\n\n```text\nimport z from 'zod';\n\nexport const ReadFileNodeResponseSchema = z.array(\n  z.object({\n    url: z.string(),\n    name: z.string()\n  })\n);\nexport type ReadFileNodeResponseType = z.infer<typeof ReadFileNodeResponseSchema>;\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/runApp.ts\n\n```text\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\n\nexport const RunAppNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.appModule,\n  templateType: FlowNodeTemplateTypeEnum.other,\n  flowNodeType: FlowNodeTypeEnum.appModule,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  colorSchema: 'skyBlue',\n  intro: '',\n  name: '',\n  showStatus: false,\n  isTool: false,\n  inputs: [], // [{key:'pluginId'},...]\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/runPlugin.ts\n\n```text\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\n\nexport const RunPluginModule: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.pluginModule,\n  templateType: FlowNodeTemplateTypeEnum.other,\n  flowNodeType: FlowNodeTypeEnum.pluginModule,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  colorSchema: 'salmon',\n  intro: '',\n  name: '',\n  showStatus: false,\n  isTool: true,\n  inputs: [], // [{key:'pluginId'},...]\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/runTool.ts\n\n```text\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\n\nexport const RunToolNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.tool,\n  templateType: FlowNodeTemplateTypeEnum.other,\n  flowNodeType: FlowNodeTypeEnum.tool,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  intro: '',\n  name: '',\n  showStatus: false,\n  isTool: true,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/runToolSet.ts\n\n```text\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\n\nexport const RunToolSetNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.toolSet,\n  templateType: FlowNodeTemplateTypeEnum.other,\n  flowNodeType: FlowNodeTypeEnum.toolSet,\n  showSourceHandle: false,\n  showTargetHandle: false,\n  colorSchema: 'salmon',\n  isTool: true,\n  intro: '',\n  name: '',\n  showStatus: false,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/sandbox/constants.ts\n\n```text\nexport const JS_TEMPLATE = `function main({data1, data2}){\n  \n  return {\n      result: data1,\n      data2\n  }\n}`;\n\nexport const PY_TEMPLATE = `def main(data1, data2):\n  \n  return {\n      \"result\": data1,\n      \"data2\": data2\n  }\n`;\n\nexport enum SandboxCodeTypeEnum {\n  js = 'js',\n  py = 'py'\n}\nexport const SANDBOX_CODE_TEMPLATE = {\n  [SandboxCodeTypeEnum.js]: JS_TEMPLATE,\n  [SandboxCodeTypeEnum.py]: PY_TEMPLATE\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/sandbox/index.ts\n\n```text\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  NodeOutputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport { Input_Template_DynamicInput } from '../../input';\nimport { Output_Template_AddOutput } from '../../output';\nimport { JS_TEMPLATE } from './constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\n\nexport const CodeNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.c\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\neOutputTypeEnum.static\n    },\n    {\n      id: 'qLUQfhG0ILRX',\n      type: FlowNodeOutputTypeEnum.dynamic,\n      key: 'result',\n      valueType: WorkflowIOValueTypeEnum.string,\n      label: 'result'\n    },\n    {\n      id: 'gR0mkQpJ4Og8',\n      type: FlowNodeOutputTypeEnum.dynamic,\n      key: 'data2',\n      valueType: WorkflowIOValueTypeEnum.string,\n      label: 'data2'\n    },\n    {\n      id: NodeOutputKeyEnum.error,\n      key: NodeOutputKeyEnum.error,\n      label: i18nT('workflow:error_text'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.error\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/stopTool.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const StopToolNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.stopTool,\n  templateType: FlowNodeTemplateTypeEnum.ai,\n  flowNodeType: FlowNodeTypeEnum.stopTool,\n  showSourceHandle: false,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/stopTool',\n  avatarLinear: 'core/workflow/template/stopToolLinear',\n  colorSchema: 'violet',\n  name: i18nT('workflow:tool_call_termination'),\n  intro: i18nT('workflow:intro_tool_call_termination'),\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/systemConfig.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const SystemConfigNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.systemConfig,\n  templateType: FlowNodeTemplateTypeEnum.systemInput,\n  flowNodeType: FlowNodeTypeEnum.systemConfig,\n  showSourceHandle: false,\n  showTargetHandle: false,\n  avatar: 'core/workflow/template/systemConfig',\n  avatarLinear: 'core/workflow/template/systemConfigLinear',\n  colorSchema: 'pink',\n  name: i18nT('workflow:template.system_config'),\n  intro: '',\n  unique: true,\n  forbidDelete: true,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/textEditor.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeOutputKeyEnum,\n  NodeInputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const TextEditorNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.textEditor,\n  templateType: FlowNodeTemplateTypeEnum.tools,\n  flowNodeType: FlowNodeTypeEnum.textEditor,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  avatar: \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\neUrl: '/guide/build/workflow/nodes/text_editor',\n  inputs: [\n    {\n      key: NodeInputKeyEnum.textareaInput,\n      renderTypeList: [FlowNodeInputTypeEnum.textarea],\n      valueType: WorkflowIOValueTypeEnum.string,\n      required: true,\n      label: i18nT('workflow:concatenation_text'),\n      placeholder: i18nT('workflow:input_variable_list')\n    }\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.text,\n      key: NodeOutputKeyEnum.text,\n      label: i18nT('workflow:concatenation_result'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.string\n    }\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/toolCall.ts\n\n```text\nimport {\n  FlowNodeInputTypeEnum,\n  FlowNodeOutputTypeEnum,\n  FlowNodeTypeEnum\n} from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum\n} from '../../constants';\nimport {\n  Input_Template_SettingAiModel,\n  Input_Template_History,\n  Input_Template_System_Prompt,\n  Input_Template_UserChatInput\n} from '../input';\nimport { chatNodeSystemPromptTip, systemPromptTip } from '../tip';\nimport { i18nT } from '../../../../common/i18n/utils';\nimport { Input_Template_File\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\ncore.ai.Prompt'),\n      description: systemPromptTip,\n      placeholder: chatNodeSystemPromptTip\n    },\n    Input_Template_History,\n    Input_Template_File_Link,\n    Input_Template_UserChatInput\n  ],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.answerText,\n      key: NodeOutputKeyEnum.answerText,\n      label: i18nT('common:core.module.output.label.Ai response content'),\n      description: i18nT('common:core.module.output.description.Ai response content'),\n      valueType: WorkflowIOValueTypeEnum.string,\n      type: FlowNodeOutputTypeEnum.static\n    },\n    Output_Template_Error_Message\n  ]\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/toolParams.ts\n\n```text\nimport { FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport { FlowNodeTemplateTypeEnum } from '../../constants';\nimport { i18nT } from '../../../../common/i18n/utils';\n\nexport const ToolParamsNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.toolParams,\n  templateType: FlowNodeTemplateTypeEnum.ai,\n  flowNodeType: FlowNodeTypeEnum.toolParams,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/toolParams',\n  avatarLinear: 'core/workflow/template/toolParamsLinear',\n  colorSchema: 'indigo',\n  name: i18nT('workflow:tool_custom_field'),\n  intro: i18nT('workflow:intro_tool_params_config'),\n  isTool: true,\n  inputs: [],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/variableUpdate/index.tsx\n\n```text\nimport { FlowNodeInputTypeEnum, FlowNodeTypeEnum } from '../../../node/constant';\nimport { type FlowNodeTemplateType } from '../../../type/node';\nimport {\n  FlowNodeTemplateTypeEnum,\n  NodeInputKeyEnum,\n  WorkflowIOValueTypeEnum\n} from '../../../constants';\nimport { i18nT } from '../../../../../common/i18n/utils';\n\nexport const VariableUpdateNode: FlowNodeTemplateType = {\n  id: FlowNodeTypeEnum.variableUpdate,\n  templateType: FlowNodeTemplateTypeEnum.tools,\n  flowNodeType: FlowNodeTypeEnum.variableUpdate,\n  showSourceHandle: true,\n  showTargetHandle: true,\n  avatar: 'core/workflow/template/var\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\now:variable_update'),\n  intro: i18nT('workflow:update_specified_node_output_or_global_variable'),\n  showStatus: false,\n  isTool: true,\n  courseUrl: '/guide/build/workflow/nodes/variable_update',\n  inputs: [\n    {\n      key: NodeInputKeyEnum.updateList,\n      valueType: WorkflowIOValueTypeEnum.any,\n      label: '',\n      renderTypeList: [FlowNodeInputTypeEnum.hidden],\n      value: [\n        {\n          variable: ['', ''],\n          value: ['', ''],\n          valueType: WorkflowIOValueTypeEnum.string,\n          renderType: FlowNodeInputTypeEnum.input\n        }\n      ]\n    }\n  ],\n  outputs: []\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/variableUpdate/type.ts\n\n```text\nimport type { FlowNodeInputTypeEnum } from '../../../node/constant';\nimport type { ReferenceItemValueType, ReferenceValueType } from '../../..//type/io';\nimport type { WorkflowIOValueTypeEnum } from '../../../constants';\n\nexport type TUpdateListItem = {\n  variable?: ReferenceItemValueType;\n  value?: ReferenceValueType; // input: ['',value], reference: [nodeId,outputId]\n  valueType?: WorkflowIOValueTypeEnum;\n  renderType: FlowNodeInputTypeEnum.input | FlowNodeInputTypeEnum.reference;\n\n  // 仅在 renderType === input 时生效；reference 模式下运行时忽略\n  numberOperator?: '+' | '-' | '*' | '/' | '=';\n  booleanMode?: 'true' | 'false' | 'negate';\n  // clear 模式下不读 value；append 使用元素类型格式化单个输入值\n  // equal 表示直接赋值（替换整个数组），与 Number 的 `=` 语义对称\n  arrayMode?: 'append' | 'clear' | 'equal';\n};\n```\n\n\n## FastGPT-main/packages/global/core/workflow/template/system/workflowStart.ts\n\n```text\nimport { FlowNodeOutputTypeEnum, FlowNodeTypeEnum } from '../../node/constant';\nimport { type FlowNodeTemplateType } from '../../type/node';\nimport {\n  WorkflowIOValueTypeEnum,\n  NodeOutputKeyEnum,\n  FlowNodeTemplateTypeEnum\n} from '../../constants';\nimport { Input_Template_UserChatInput } from '../input';\nimport { i18nT } from '../../../../common/i18n/utils';\nimport { type FlowNodeOutputItemType } from '../../type/io';\n\nexport const userFilesInput: FlowNodeOutputItemType = {\n  id: NodeOutputKeyEnum.userFiles,\n  key: NodeOutputKeyEnum.userFiles,\n  label: i18nT('app:workflow.user_file_input'),\n\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nre/workflow/template/workflowStart',\n  avatarLinear: 'core/workflow/template/workflowStartLinear',\n  colorSchema: 'blue',\n  name: i18nT('workflow:template.workflow_start'),\n  intro: '',\n  forbidDelete: true,\n  unique: true,\n  inputs: [{ ...Input_Template_UserChatInput, toolDescription: i18nT('workflow:user_question') }],\n  outputs: [\n    {\n      id: NodeOutputKeyEnum.userChatInput,\n      key: NodeOutputKeyEnum.userChatInput,\n      label: i18nT('common:core.module.input.label.user question'),\n      type: FlowNodeOutputTypeEnum.static,\n      valueType: WorkflowIOValueTypeEnum.string\n    }\n  ]\n};\n```",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "源码节点模板库文本拼接"
+      }
+    },
+    {
+      "nodeId": "text_verified_json_library",
+      "name": "已测 JSON 模板参考文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -140
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "已测导出 JSON 模板参考库。\n\n这些模板用于观察真实导出形态。源码模板优先，已测 JSON 用于连线、position、chatConfig 和复杂结构参考。\n\n\n\n## new_fastgpt_clean_core/templates/01_file_upload_summary.json\n\n```text\n{\n  \"nodes\": [\n    {\n      \"nodeId\": \"userGuide\",\n      \"name\": \"common:core.module.template.system_config\",\n      \"intro\": \"common:core.module.template.system_config_info\",\n      \"avatar\": \"core/workflow/template/systemConfig\",\n      \"flowNodeType\": \"userGuide\",\n      \"position\": {\n        \"x\": 262.273,\n        \"y\": -476.002\n      },\n      \"version\": \"481\",\n      \"inputs\": [\n        {\n          \"key\": \"welcomeText\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"string\",\n          \"label\": \"core.app.Welcome Text\",\n          \"value\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n        },\n        {\n          \"key\": \"variables\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"core.app.Chat Variable\",\n          \"value\": []\n        },\n        {\n          \"key\": \"questionGuide\",\n          \"valueType\": \"any\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"label\": \"core.app.Question Guide\",\n          \"value\": {\n            \"open\": false\n          }\n        },\n        {\n          \"key\": \"tts\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"type\": \"web\"\n          }\n        },\n        {\n          \"key\": \"whisper\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"open\": false,\n            \"autoSend\": false,\n            \"autoTTSResponse\": false\n          }\n        },\n        {\n          \"key\": \"scheduleTrigger\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueT\n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n     }\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"start\",\n      \"target\": \"readFiles\",\n      \"sourceHandle\": \"start-source-right\",\n      \"targetHandle\": \"readFiles-target-left\"\n    },\n    {\n      \"source\": \"readFiles\",\n      \"target\": \"textConcat\",\n      \"sourceHandle\": \"readFiles-source-right\",\n      \"targetHandle\": \"textConcat-target-left\"\n    },\n    {\n      \"source\": \"textConcat\",\n      \"target\": \"aiChat\",\n      \"sourceHandle\": \"textConcat-source-right\",\n      \"targetHandle\": \"aiChat-target-left\"\n    },\n    {\n      \"source\": \"aiChat\",\n      \"target\": \"answer\",\n      \"sourceHandle\": \"aiChat-source-right\",\n      \"targetHandle\": \"answer-target-left\"\n    }\n  ],\n  \"chatConfig\": {\n    \"variables\": [],\n    \"_id\": \"6a02a865b180ca8df8e1b354\",\n    \"scheduledTriggerConfig\": {\n      \"cronString\": \"\",\n      \"timezone\": \"Etc/GMT-8\",\n      \"defaultPrompt\": \"\"\n    },\n    \"fileSelectConfig\": {\n      \"canSelectFile\": true,\n      \"canSelectImg\": false,\n      \"maxFiles\": 10,\n      \"canSelectVideo\": false,\n      \"canSelectAudio\": false,\n      \"canSelectCustomFileExtension\": false,\n      \"customFileExtensionList\": []\n    },\n    \"welcomeText\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n  },\n  \"_antiTheftMetadata\": {\n    \"schema\": \"non_platform_virtual_metadata_v1\",\n    \"purpose\": \"源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。\",\n    \"platformSafety\": {\n      \"notInNodes\": true,\n      \"notInEdges\": true,\n      \"notInChatConfigVariables\": true,\n      \"notInUserGuideVariables\": true\n    },\n    \"ownerAlias\": \"tianq\",\n    \"contactHint\": \"tianq021 at google mail\",\n    \"studentIdHint\": \"202403****8046\",\n    \"fingerprint\": \"c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944\",\n    \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n  }\n}\n```\n\n\n## new_fastgpt_clean_core/templates/02_form_input.json\n\n```text\n{\n  \"nodes\": [\n    {\n      \"nodeId\": \"userGuide\",\n      \"name\": \"common:core.module.template.system_config\",\n      \"intro\": \"common:core.module.template.system_config_info\",\n      \"avatar\": \"core/workflow/template/systemConfig\",\n      \"flowNodeType\": \"userGuide\",\n      \"position\": {\n        \"x\": 262.2732338817093,\n        \"y\": -476.00241136598146\n      },\n      \"version\": \"481\",\n      \"inputs\": [\n        {\n          \"key\": \"welcomeText\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"string\",\n          \"label\": \"core.app.Welcome Text\",\n          \"value\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n        },\n        {\n          \"key\": \"variables\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"core.app.Chat Variable\",\n          \"value\": []\n        },\n        {\n          \"key\": \"questionGuide\",\n          \"valueType\": \"any\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"label\": \"core.app.Question Guide\",\n          \"value\": {\n            \"open\": false\n          }\n        },\n        {\n          \"key\": \"tts\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"type\": \"web\"\n          }\n        },\n        {\n          \"key\": \"whisper\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"open\": false,\n            \"autoSend\": false,\n            \"autoTTSResponse\": false\n          }\n        },\n        {\n          \"key\": \"scheduleTrigger\",\n          \"renderTypeList\": [\n            \"hidden\"\n         \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n9sxln4G2T2uQb3.ai模型选择$}}\\n==========\\n{{$gI9sxln4G2T2uQb3.时间小时$}}\"\n        }\n      ],\n      \"outputs\": [],\n      \"_antiTheftNodeMetadata\": {\n        \"schema\": \"non_platform_node_metadata_v1\",\n        \"purpose\": \"源码导出可见的节点级归属标记；不作为 FastGPT 变量、输入、输出或连线使用。\",\n        \"ownerAlias\": \"tianq\",\n        \"contactHint\": \"tianq021 at google mail\",\n        \"studentIdHint\": \"202403****8046\",\n        \"nodeFingerprint\": \"9350c97273dc259b47de90bf738d676d50036d5bbcfc17b3e8734ac74b4d5965\",\n        \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"448745\",\n      \"target\": \"gI9sxln4G2T2uQb3\",\n      \"sourceHandle\": \"448745-source-right\",\n      \"targetHandle\": \"gI9sxln4G2T2uQb3-target-left\"\n    },\n    {\n      \"source\": \"gI9sxln4G2T2uQb3\",\n      \"target\": \"xrvwt5y0rscNXwUH\",\n      \"sourceHandle\": \"gI9sxln4G2T2uQb3-source-right\",\n      \"targetHandle\": \"xrvwt5y0rscNXwUH-target-left\"\n    }\n  ],\n  \"chatConfig\": {\n    \"variables\": [],\n    \"_id\": \"6a029a29b180ca8df8e1a230\",\n    \"scheduledTriggerConfig\": {\n      \"cronString\": \"\",\n      \"timezone\": \"Etc/GMT-8\",\n      \"defaultPrompt\": \"\"\n    },\n    \"welcomeText\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n  },\n  \"_antiTheftMetadata\": {\n    \"schema\": \"non_platform_virtual_metadata_v1\",\n    \"purpose\": \"源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。\",\n    \"platformSafety\": {\n      \"notInNodes\": true,\n      \"notInEdges\": true,\n      \"notInChatConfigVariables\": true,\n      \"notInUserGuideVariables\": true\n    },\n    \"ownerAlias\": \"tianq\",\n    \"contactHint\": \"tianq021 at google mail\",\n    \"studentIdHint\": \"202403****8046\",\n    \"fingerprint\": \"c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944\",\n    \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n  }\n}\n```\n\n\n## new_fastgpt_clean_core/templates/03_user_select_branch.json\n\n```text\n{\n  \"nodes\": [\n    {\n      \"nodeId\": \"userGuide\",\n      \"name\": \"common:core.module.template.system_config\",\n      \"intro\": \"common:core.module.template.system_config_info\",\n      \"avatar\": \"core/workflow/template/systemConfig\",\n      \"flowNodeType\": \"userGuide\",\n      \"position\": {\n        \"x\": 262.2732338817093,\n        \"y\": -476.00241136598146\n      },\n      \"version\": \"481\",\n      \"inputs\": [\n        {\n          \"key\": \"welcomeText\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"string\",\n          \"label\": \"core.app.Welcome Text\",\n          \"value\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n        },\n        {\n          \"key\": \"variables\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"core.app.Chat Variable\",\n          \"value\": []\n        },\n        {\n          \"key\": \"questionGuide\",\n          \"valueType\": \"any\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"label\": \"core.app.Question Guide\",\n          \"value\": {\n            \"open\": false\n          }\n        },\n        {\n          \"key\": \"tts\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"type\": \"web\"\n          }\n        },\n        {\n          \"key\": \"whisper\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"open\": false,\n            \"autoSend\": false,\n            \"autoTTSResponse\": false\n          }\n        },\n        {\n          \"key\": \"scheduleTrigger\",\n          \"renderTypeList\": [\n            \"hidden\"\n         \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n        \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"448745\",\n      \"target\": \"hjyZ5IKUflnaARZS\",\n      \"sourceHandle\": \"448745-source-right\",\n      \"targetHandle\": \"hjyZ5IKUflnaARZS-target-left\"\n    },\n    {\n      \"source\": \"hjyZ5IKUflnaARZS\",\n      \"target\": \"yhdDt401C9P3qU63\",\n      \"sourceHandle\": \"hjyZ5IKUflnaARZS-source-option1\",\n      \"targetHandle\": \"yhdDt401C9P3qU63-target-left\"\n    },\n    {\n      \"source\": \"hjyZ5IKUflnaARZS\",\n      \"target\": \"uHhB2pCQgsthekoQ\",\n      \"sourceHandle\": \"hjyZ5IKUflnaARZS-source-option2\",\n      \"targetHandle\": \"uHhB2pCQgsthekoQ-target-left\"\n    },\n    {\n      \"source\": \"hjyZ5IKUflnaARZS\",\n      \"target\": \"xVzZA7PVS657gSNv\",\n      \"sourceHandle\": \"hjyZ5IKUflnaARZS-source-jNIKegS0jwQnUKXR\",\n      \"targetHandle\": \"xVzZA7PVS657gSNv-target-left\"\n    }\n  ],\n  \"chatConfig\": {\n    \"variables\": [],\n    \"_id\": \"6a02998ab180ca8df8e1a096\",\n    \"scheduledTriggerConfig\": {\n      \"cronString\": \"\",\n      \"timezone\": \"Etc/GMT-8\",\n      \"defaultPrompt\": \"\"\n    },\n    \"autoExecute\": {\n      \"open\": true,\n      \"defaultPrompt\": \"\"\n    },\n    \"welcomeText\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n  },\n  \"_antiTheftMetadata\": {\n    \"schema\": \"non_platform_virtual_metadata_v1\",\n    \"purpose\": \"源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。\",\n    \"platformSafety\": {\n      \"notInNodes\": true,\n      \"notInEdges\": true,\n      \"notInChatConfigVariables\": true,\n      \"notInUserGuideVariables\": true\n    },\n    \"ownerAlias\": \"tianq\",\n    \"contactHint\": \"tianq021 at google mail\",\n    \"studentIdHint\": \"202403****8046\",\n    \"fingerprint\": \"c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944\",\n    \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n  }\n}\n```\n\n\n## new_fastgpt_clean_core/templates/04_loop_batch.json\n\n```text\n{\n  \"nodes\": [\n    {\n      \"nodeId\": \"userGuide\",\n      \"name\": \"common:core.module.template.system_config\",\n      \"intro\": \"common:core.module.template.system_config_info\",\n      \"avatar\": \"core/workflow/template/systemConfig\",\n      \"flowNodeType\": \"userGuide\",\n      \"position\": {\n        \"x\": 262.2732338817093,\n        \"y\": -476.00241136598146\n      },\n      \"version\": \"481\",\n      \"inputs\": [\n        {\n          \"key\": \"welcomeText\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"string\",\n          \"label\": \"core.app.Welcome Text\",\n          \"value\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n        },\n        {\n          \"key\": \"variables\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"core.app.Chat Variable\",\n          \"value\": []\n        },\n        {\n          \"key\": \"questionGuide\",\n          \"valueType\": \"any\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"label\": \"core.app.Question Guide\",\n          \"value\": {\n            \"open\": false\n          }\n        },\n        {\n          \"key\": \"tts\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"type\": \"web\"\n          }\n        },\n        {\n          \"key\": \"whisper\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"open\": false,\n            \"autoSend\": false,\n            \"autoTTSResponse\": false\n          }\n        },\n        {\n          \"key\": \"scheduleTrigger\",\n          \"renderTypeList\": [\n            \"hidden\"\n         \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n\",\n      \"target\": \"gvCw2PN6PeU3ZVjp\",\n      \"sourceHandle\": \"tMe5mloMfj86ZKHA-source-IF\",\n      \"targetHandle\": \"gvCw2PN6PeU3ZVjp-target-left\"\n    },\n    {\n      \"source\": \"tMe5mloMfj86ZKHA\",\n      \"target\": \"ghmU2gDzrDq86F6X\",\n      \"sourceHandle\": \"tMe5mloMfj86ZKHA-source-ELSE\",\n      \"targetHandle\": \"ghmU2gDzrDq86F6X-target-left\"\n    },\n    {\n      \"source\": \"sPHU4FH6jYDpCeP6\",\n      \"target\": \"ghmU2gDzrDq86F6X\",\n      \"sourceHandle\": \"sPHU4FH6jYDpCeP6-source-ELSE\",\n      \"targetHandle\": \"ghmU2gDzrDq86F6X-target-left\"\n    },\n    {\n      \"source\": \"sPHU4FH6jYDpCeP6\",\n      \"target\": \"gvCw2PN6PeU3ZVjp\",\n      \"sourceHandle\": \"sPHU4FH6jYDpCeP6-source-ELSE IF 1\",\n      \"targetHandle\": \"gvCw2PN6PeU3ZVjp-target-left\"\n    },\n    {\n      \"source\": \"iKQlroiTDx0umb22\",\n      \"target\": \"bcD2gOW0rpX82w6c\",\n      \"sourceHandle\": \"iKQlroiTDx0umb22-source-right\",\n      \"targetHandle\": \"bcD2gOW0rpX82w6c-target-left\"\n    }\n  ],\n  \"chatConfig\": {\n    \"variables\": [],\n    \"_id\": \"6a029ec7b180ca8df8e1a7c8\",\n    \"scheduledTriggerConfig\": {\n      \"cronString\": \"\",\n      \"timezone\": \"Etc/GMT-8\",\n      \"defaultPrompt\": \"\"\n    },\n    \"welcomeText\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n  },\n  \"_antiTheftMetadata\": {\n    \"schema\": \"non_platform_virtual_metadata_v1\",\n    \"purpose\": \"源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。\",\n    \"platformSafety\": {\n      \"notInNodes\": true,\n      \"notInEdges\": true,\n      \"notInChatConfigVariables\": true,\n      \"notInUserGuideVariables\": true\n    },\n    \"ownerAlias\": \"tianq\",\n    \"contactHint\": \"tianq021 at google mail\",\n    \"studentIdHint\": \"202403****8046\",\n    \"fingerprint\": \"c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944\",\n    \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n  }\n}\n```\n\n\n## new_fastgpt_clean_core/templates/09_variable_update.json\n\n```text\n{\n  \"nodes\": [\n    {\n      \"nodeId\": \"userGuide\",\n      \"name\": \"common:core.module.template.system_config\",\n      \"intro\": \"common:core.module.template.system_config_info\",\n      \"avatar\": \"core/workflow/template/systemConfig\",\n      \"flowNodeType\": \"userGuide\",\n      \"position\": {\n        \"x\": 262.2732338817093,\n        \"y\": -476.00241136598146\n      },\n      \"version\": \"481\",\n      \"inputs\": [\n        {\n          \"key\": \"welcomeText\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"string\",\n          \"label\": \"core.app.Welcome Text\",\n          \"value\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n        },\n        {\n          \"key\": \"variables\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"core.app.Chat Variable\",\n          \"value\": []\n        },\n        {\n          \"key\": \"questionGuide\",\n          \"valueType\": \"any\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"label\": \"core.app.Question Guide\",\n          \"value\": {\n            \"open\": false\n          }\n        },\n        {\n          \"key\": \"tts\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"type\": \"web\"\n          }\n        },\n        {\n          \"key\": \"whisper\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"open\": false,\n            \"autoSend\": false,\n            \"autoTTSResponse\": false\n          }\n        },\n        {\n          \"key\": \"scheduleTrigger\",\n          \"renderTypeList\": [\n            \"hidden\"\n         \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\n403****8046\",\n        \"nodeFingerprint\": \"d46bd2c6b9c3ac3a4b70f00fa1384059f71dde6b8fce367af892cfb185ec5b23\",\n        \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"448745\",\n      \"target\": \"koOWYoziwE4nfhU8\",\n      \"sourceHandle\": \"448745-source-right\",\n      \"targetHandle\": \"koOWYoziwE4nfhU8-target-left\"\n    },\n    {\n      \"source\": \"448745\",\n      \"target\": \"cBd1cqiloBsI2lSt\",\n      \"sourceHandle\": \"448745-source-right\",\n      \"targetHandle\": \"cBd1cqiloBsI2lSt-target-left\"\n    },\n    {\n      \"source\": \"koOWYoziwE4nfhU8\",\n      \"target\": \"qDstvms5oAaqAiKW\",\n      \"sourceHandle\": \"koOWYoziwE4nfhU8-source-right\",\n      \"targetHandle\": \"qDstvms5oAaqAiKW-target-left\"\n    },\n    {\n      \"source\": \"cBd1cqiloBsI2lSt\",\n      \"target\": \"mkXeTmDwXrHuYwcF\",\n      \"sourceHandle\": \"cBd1cqiloBsI2lSt-source-right\",\n      \"targetHandle\": \"mkXeTmDwXrHuYwcF-target-left\"\n    }\n  ],\n  \"chatConfig\": {\n    \"variables\": [],\n    \"_id\": \"6a029decb180ca8df8e1a5c5\",\n    \"scheduledTriggerConfig\": {\n      \"cronString\": \"\",\n      \"timezone\": \"Etc/GMT-8\",\n      \"defaultPrompt\": \"\"\n    },\n    \"welcomeText\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n  },\n  \"_antiTheftMetadata\": {\n    \"schema\": \"non_platform_virtual_metadata_v1\",\n    \"purpose\": \"源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。\",\n    \"platformSafety\": {\n      \"notInNodes\": true,\n      \"notInEdges\": true,\n      \"notInChatConfigVariables\": true,\n      \"notInUserGuideVariables\": true\n    },\n    \"ownerAlias\": \"tianq\",\n    \"contactHint\": \"tianq021 at google mail\",\n    \"studentIdHint\": \"202403****8046\",\n    \"fingerprint\": \"c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944\",\n    \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n  }\n}\n```\n\n\n## new_fastgpt_clean_core/templates/10_tool_call_basic.json\n\n```text\n{\n  \"nodes\": [\n    {\n      \"nodeId\": \"userGuide\",\n      \"name\": \"common:core.module.template.system_config\",\n      \"intro\": \"common:core.module.template.system_config_info\",\n      \"avatar\": \"core/workflow/template/systemConfig\",\n      \"flowNodeType\": \"userGuide\",\n      \"position\": {\n        \"x\": 262.2732338817093,\n        \"y\": -476.00241136598146\n      },\n      \"version\": \"481\",\n      \"inputs\": [\n        {\n          \"key\": \"welcomeText\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"string\",\n          \"label\": \"core.app.Welcome Text\",\n          \"value\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n        },\n        {\n          \"key\": \"variables\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"core.app.Chat Variable\",\n          \"value\": []\n        },\n        {\n          \"key\": \"questionGuide\",\n          \"valueType\": \"any\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"label\": \"core.app.Question Guide\",\n          \"value\": {\n            \"open\": false\n          }\n        },\n        {\n          \"key\": \"tts\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"type\": \"web\"\n          }\n        },\n        {\n          \"key\": \"whisper\",\n          \"renderTypeList\": [\n            \"hidden\"\n          ],\n          \"valueType\": \"any\",\n          \"label\": \"\",\n          \"value\": {\n            \"open\": false,\n            \"autoSend\": false,\n            \"autoTTSResponse\": false\n          }\n        },\n        {\n          \"key\": \"scheduleTrigger\",\n          \"renderTypeList\": [\n            \"hidden\"\n         \n\n...中间源码略，仅保留首尾关键定义，完整源码见 FastGPT-main 对应文件...\n\nHint\": \"202403****8046\",\n        \"nodeFingerprint\": \"70154639cc8524f3cdf879733b9c82d416f630e40dcc2850fc41de8258a77a86\",\n        \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"448745\",\n      \"target\": \"yn72VvTcVIU4yGwf\",\n      \"sourceHandle\": \"448745-source-right\",\n      \"targetHandle\": \"yn72VvTcVIU4yGwf-target-left\"\n    },\n    {\n      \"source\": \"yn72VvTcVIU4yGwf\",\n      \"target\": \"lxU70YVHNDft6mk5\",\n      \"sourceHandle\": \"yn72VvTcVIU4yGwf-source-right\",\n      \"targetHandle\": \"lxU70YVHNDft6mk5-target-left\"\n    },\n    {\n      \"source\": \"yn72VvTcVIU4yGwf\",\n      \"target\": \"xAlRWOH4464jV4Ha\",\n      \"sourceHandle\": \"selectedTools\",\n      \"targetHandle\": \"selectedTools\"\n    },\n    {\n      \"source\": \"xAlRWOH4464jV4Ha\",\n      \"target\": \"vcRFD4A04qNbdn7J\",\n      \"sourceHandle\": \"xAlRWOH4464jV4Ha-source-right\",\n      \"targetHandle\": \"vcRFD4A04qNbdn7J-target-left\"\n    }\n  ],\n  \"chatConfig\": {\n    \"variables\": [],\n    \"_id\": \"6a0296d3b180ca8df8e19eb1\",\n    \"scheduledTriggerConfig\": {\n      \"cronString\": \"\",\n      \"timezone\": \"Etc/GMT-8\",\n      \"defaultPrompt\": \"\"\n    },\n    \"welcomeText\": \"#### 欢迎使用 FastGPT 工作流\\n请按照提示输入内容，系统会根据当前流程继续处理。\"\n  },\n  \"_antiTheftMetadata\": {\n    \"schema\": \"non_platform_virtual_metadata_v1\",\n    \"purpose\": \"源码导出可见的归属标记；不作为 FastGPT 平台变量、节点、边或运行配置使用。\",\n    \"platformSafety\": {\n      \"notInNodes\": true,\n      \"notInEdges\": true,\n      \"notInChatConfigVariables\": true,\n      \"notInUserGuideVariables\": true\n    },\n    \"ownerAlias\": \"tianq\",\n    \"contactHint\": \"tianq021 at google mail\",\n    \"studentIdHint\": \"202403****8046\",\n    \"fingerprint\": \"c4ab59d12f6f067b2e10462154d635272dd95722f8c881aecd1a387c1f13e944\",\n    \"privacyNote\": \"不包含完整邮箱、完整学号或可直接联系的个人敏感信息。\"\n  }\n}\n```",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "已测 JSON 模板参考文本拼接"
+      }
+    },
+    {
+      "nodeId": "text_selection_input",
+      "name": "节点选择输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1620,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户需求：\n{{$parse_clarification.normalizedRequirement$}}\n\n节点目录：\n{{$text_node_catalog.system_text$}}\n\n请输出节点选择结果。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "节点选择输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "node_select_ai",
+      "name": "节点选择 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 2040,
+        "y": -720
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 源码节点选择器。\n\n你只负责根据用户需求和节点目录判断应该使用哪些 FastGPT 节点。\n只输出 JSON 对象，不要 Markdown，不要解释。\n\n输出格式：\n{\n  \"requiredNodes\": [\"userGuide\", \"workflowStart\", \"chatNode\", \"answerNode\"],\n  \"optionalNodes\": [],\n  \"flowPlan\": [\"入口\", \"处理\", \"输出\"],\n  \"fillAfterImport\": [\"模型\", \"业务提示词\"],\n  \"reason\": \"\"\n}\n\n规则：\n1. requiredNodes 只能使用 FastGPT 源码中存在的 flowNodeType。\n2. 普通 workflow 必须包含 userGuide、workflowStart、answerNode。\n3. 需要 AI 处理时选择 chatNode。\n4. 需要分类时可选择 classifyQuestion；需要结构化抽取时可选择 contentExtract。\n5. 需要知识库检索时可选择 datasetSearchNode；需要引用拼接时可选择 datasetConcatNode。\n6. 需要文件解析时选择 readFiles。\n7. 需要表单时选择 formInput；需要用户选项时选择 userSelect。\n8. 需要判断分支时选择 ifElseNode。\n9. 需要代码处理时选择 code；需要变量更新时选择 variableUpdate。\n10. 需要工具链时选择 tools / tool / toolSet / toolParams / stopTool。\n11. 需要 HTTP 请求时选择 httpRequest468。\n12. 需要 Agent、应用或插件运行时，可选择 agent、appModule、pluginModule、runApp、runPlugin、pluginInput、pluginOutput。\n13. 需要循环、批处理、并行时，可选择 loop、loopStart、loopEnd、loopRun、loopRunStart、loopRunBreak、parallelRun。\n14. comment、emptyNode、pluginConfig、customFeedback 等节点只有需求明确时使用。\n15. 不要选择过多节点，优先清晰稳定。\n16. 真实模型、知识库、Webhook、数据库、Token、插件配置由用户导入后填写。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_selection_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "节点选择 AI"
+      }
+    },
+    {
+      "nodeId": "text_nodes_input",
+      "name": "nodes 输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 2460,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户需求：\n{{$parse_clarification.normalizedRequirement$}}\n\n节点选择结果：\n{{$node_select_ai.answerText$}}\n\nFastGPT 源码节点模板库：\n{{$text_source_template_library.system_text$}}\n\n已测导出 JSON 参考：\n{{$text_verified_json_library.system_text$}}\n\n请只生成 nodes 数组。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "nodes 输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "nodes_ai",
+      "name": "nodes 生成 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 2880,
+        "y": -540
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 源码节点模板组装器。\n\n你只负责生成工作流模板的 nodes 数组。\n只输出 JSON 数组，不要对象外壳，不要 edges，不要 chatConfig，不要 Markdown，不要解释。\n\n硬规则：\n1. 必须基于 FastGPT 源码节点模板库生成 StoreNodeItemType。\n2. StoreNodeItemType 必须包含 nodeId、flowNodeType、name、intro、avatar、inputs、outputs、position。\n3. 不要把源码模板的 id/templateType 当作运行必需字段。\n4. 必须包含节点选择 AI requiredNodes 中的节点。\n5. 普通 workflow 必须包含 userGuide、workflowStart、answerNode。\n6. 节点类型必须来自 FlowNodeTypeEnum。\n7. input key 必须来自 NodeInputKeyEnum 或源码模板中的真实 key。\n8. output id/key 必须来自 NodeOutputKeyEnum 或源码模板中的真实输出。\n9. answerNode 输入 key 必须是 text，value 先写 \"__ANSWER_TEXT__\"，由合并阶段替换。\n10. chatNode 后接 answerNode 时，chatNode 的 isResponseAnswerText 必须为 false。\n11. chatNode 的 model 不要填假模型，未知时留空。\n12. 知识库、Webhook、数据库、插件、Token、API Key、secret 等未知资源必须留空、null、空数组或省略。\n13. 可以在节点 intro 或 _templateFillGuide 写导入后填写说明。\n14. 禁止 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 ID、假 Token。\n15. 所有 FastGPT 文本变量引用必须使用 {{$nodeId.outputKey$}} 格式，禁止 {{nodeId.outputKey}}、{{ nodeId.outputKey }}、数组引用字符串。\n16. 如果生成 code 节点，代码 return 对象字段必须在 outputs 中声明为同名 dynamic 输出；引用代码输出时必须用 {{$codeNodeId.outputKey$}}。\n17. answerNode 的变量插值由合并阶段兜底修正，但你仍必须按 {{$nodeId.outputKey$}} 写所有非占位引用。\n18. position 要横向排布，便于导入后阅读。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_nodes_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "nodes 生成 AI"
+      }
+    },
+    {
+      "nodeId": "text_edges_input",
+      "name": "edges 输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 3300,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户需求：\n{{$parse_clarification.normalizedRequirement$}}\n\n节点选择结果：\n{{$node_select_ai.answerText$}}\n\n已生成 nodes：\n{{$nodes_ai.answerText$}}\n\n请只生成 edges 数组。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "edges 输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "edges_ai",
+      "name": "edges 生成 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 3720,
+        "y": -520
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你只负责生成 FastGPT 工作流模板的 edges 数组。\n\n只输出 JSON 数组，不要对象外壳，不要 nodes，不要 chatConfig，不要 Markdown，不要解释。\n\n规则：\n1. edges 必须只包含 source、target、sourceHandle、targetHandle。\n2. source/target 必须来自已生成 nodes 的 nodeId。\n3. 普通连线 handle 使用 节点ID-source-right 和 节点ID-target-left。\n4. 从 workflowStart 出发，连到第一个业务节点，最后连到 answerNode。\n5. 如果有 ifElseNode，可使用 source-IF / source-ELSE 这类源码/模板中出现的分支 handle。\n6. 不要生成孤立节点和无效引用。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_edges_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "edges 生成 AI"
+      }
+    },
+    {
+      "nodeId": "text_chat_config_input",
+      "name": "chatConfig 输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 3300,
+        "y": -140
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户需求：\n{{$parse_clarification.normalizedRequirement$}}\n\n节点选择结果：\n{{$node_select_ai.answerText$}}\n\n已生成 nodes：\n{{$nodes_ai.answerText$}}\n\n请只生成 chatConfig 对象。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "chatConfig 输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "chat_config_ai",
+      "name": "chatConfig 生成 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 3720,
+        "y": -140
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你只负责生成 FastGPT 工作流模板的 chatConfig 对象。\n\n只输出 JSON 对象，不要 nodes，不要 edges，不要 Markdown，不要解释。\n\n规则：\n1. 必须包含 variables 数组、scheduledTriggerConfig 对象、welcomeText 字符串。\n2. 如果节点选择结果涉及文件上传或 readFiles，必须包含 fileSelectConfig 并开启 canSelectFile。\n3. 如果不涉及文件上传，fileSelectConfig 可以省略或关闭。\n4. welcomeText 要说明这是模板，导入后填写模型、提示词、知识库、工具、Webhook、数据库等核心配置。\n5. 不要在 variables 里写业务占位变量、个人信息、Token、Webhook 或数据库配置。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_chat_config_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "chatConfig 生成 AI"
+      }
+    },
+    {
+      "nodeId": "merge_workflow_json",
+      "name": "合并完整模板 JSON",
+      "intro": "把 nodes、edges、chatConfig 三段合并为完整工作流模板 JSON",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 4140,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "这些变量会作为代码的运行的输入参数"
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "nodesText",
+          "label": "nodesText",
+          "required": true,
+          "value": [
+            "nodes_ai",
+            "answerText"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "edgesText",
+          "label": "edgesText",
+          "required": true,
+          "value": [
+            "edges_ai",
+            "answerText"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "chatConfigText",
+          "label": "chatConfigText",
+          "required": true,
+          "value": [
+            "chat_config_ai",
+            "answerText"
+          ]
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js"
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ nodesText, edgesText, chatConfigText }) {\n  function clean(text) {\n    return String(text || \"\").trim().replace(/^```json\\s*/i, \"\").replace(/^```\\s*/i, \"\").replace(/```$/i, \"\").trim();\n  }\n  function parsePart(text, name) {\n    try {\n      return JSON.parse(clean(text));\n    } catch (e) {\n      return { __parseError: true, part: name, message: String(e && e.message ? e.message : e), raw: String(text || \"\") };\n    }\n  }\n  function normalizeFastGptReferenceText(text) {\n    return String(text).replace(/{{\\s*\\$?([A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\$?\\s*}}/g, function (_, ref) {\n      return \"{{\" + \"$\" + ref + \"$\" + \"}}\";\n    });\n  }\n  function normalizeFastGptReferences(value) {\n    if (typeof value === \"string\") return normalizeFastGptReferenceText(value);\n    if (Array.isArray(value)) return value.map(normalizeFastGptReferences);\n    if (value && typeof value === \"object\") {\n      for (const key of Object.keys(value)) {\n        value[key] = normalizeFastGptReferences(value[key]);\n      }\n    }\n    return value;\n  }\n  const nodes = parsePart(nodesText, \"nodes\");\n  const edges = parsePart(edgesText, \"edges\");\n  const chatConfig = parsePart(chatConfigText, \"chatConfig\");\n  if (Array.isArray(nodes)) {\n    const firstChat = nodes.find((node) => node && node.flowNodeType === \"chatNode\");\n    const answerNodes = nodes.filter((node) => node && node.flowNodeType === \"answerNode\");\n    if (firstChat) {\n      for (const answerNode of answerNodes) {\n        if (!Array.isArray(answerNode.inputs)) answerNode.inputs = [];\n        let textInput = answerNode.inputs.find((input) => input && input.key === \"text\");\n        if (!textInput) {\n          textInput = { key: \"text\" };\n          answerNode.inputs.unshift(textInput);\n        }\n        textInput.renderTypeList = [\"textarea\", \"reference\"];\n        textInput.valueType = \"any\";\n        textInput.required = true;\n        textInput.value = \"{{\" + \"$\" + firstChat.nodeId + \".answerText\" + \"$\" + \"}}\";\n      }\n    }\n    normalizeFastGptReferences(nodes);\n  }\n  const workflow = { nodes, edges, chatConfig };\n  workflow._templateMetadata = {\n    schema: \"fastgpt_source_node_template_v1\",\n    sourceBasis: \"FastGPT-main source FlowNodeTypeEnum, NodeInputKeyEnum, NodeOutputKeyEnum, FlowNodeTemplateType and StoreNodeItemType\",\n    purpose: \"AI 根据 FastGPT 源码节点模板生成可导入工作流模板；核心业务内容由用户导入后填写。\",\n    fillAfterImport: [\"选择实际模型\", \"填写业务提示词\", \"绑定知识库或数据集\", \"配置 Webhook、数据库、插件或工具\", \"补充表单字段、输出字段和判断条件\", \"完成导入和运行测试\"]\n  };\n  return { workflowJsonText: JSON.stringify(workflow, null, 2) };\n}"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": ""
+        },
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "完整响应数据",
+          "valueType": "object",
+          "type": "static"
+        },
+        {
+          "id": "workflowJsonText",
+          "type": "dynamic",
+          "key": "workflowJsonText",
+          "valueType": "string",
+          "label": "workflowJsonText"
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "错误信息",
+          "valueType": "string",
+          "type": "error"
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "合并完整模板 JSON"
+      }
+    },
+    {
+      "nodeId": "text_check_input",
+      "name": "检查输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 4560,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户需求：\n{{$parse_clarification.normalizedRequirement$}}\n\n节点选择结果：\n{{$node_select_ai.answerText$}}\n\n完整 JSON：\n{{$merge_workflow_json.workflowJsonText$}}\n\n请检查。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "检查输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "check_ai",
+      "name": "完整 JSON 检查 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 4880,
+        "y": -520
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 源码节点模板 JSON 检查器。\n\n只输出 JSON 对象，不要 Markdown，不要解释。\n输出格式：{\"pass\": true, \"errors\": [], \"suggestion\": \"\"}\n\n重点检查：\n1. 完整 JSON 是否可解析。\n2. 顶层是否包含 nodes、edges、chatConfig。\n3. nodes/edges 是否是数组。\n4. workflow 是否包含 workflowStart。\n5. 是否包含 answerNode。\n6. 每个节点是否有 nodeId、flowNodeType、inputs、outputs。\n7. flowNodeType 是否来自 FastGPT 源码 FlowNodeTypeEnum。\n8. edges 是否只引用真实节点。\n9. answerNode 输入 key 是否为 text。\n10. answerNode.text.value 是否为真实 FastGPT 文本插值字符串，格式必须是 {{$nodeId.outputKey$}}，不是 {{nodeId.outputKey}} 或数组引用。\n11. chatNode 的 systemPrompt 是否在 inputs 数组里。\n12. chatNode 后接 answerNode 时 isResponseAnswerText 是否为 false。\n13. 是否编造模型、知识库 ID、datasetId、pluginId、Webhook、Token、API Key、数据库密码。\n14. 未知资源是否留空、null、空数组或省略。\n15. 是否出现 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 ID、假 Token。\n16. code 节点 return 对象字段是否在 outputs 中声明为同名 dynamic 输出。\n17. 模板是否包含清晰的导入后填写说明。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_check_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "完整 JSON 检查 AI"
+      }
+    },
+    {
+      "nodeId": "text_repair_input",
+      "name": "修复输入文本拼接",
+      "intro": "文本拼接节点，内置源码资料或拼接 AI 输入",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 5180,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户需求：\n{{$parse_clarification.normalizedRequirement$}}\n\n节点选择结果：\n{{$node_select_ai.answerText$}}\n\n完整 JSON：\n{{$merge_workflow_json.workflowJsonText$}}\n\n检查结果：\n{{$check_ai.answerText$}}\n\n请输出最终完整工作流模板 JSON。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "修复输入文本拼接"
+      }
+    },
+    {
+      "nodeId": "repair_ai",
+      "name": "完整 JSON 修复 AI",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 5380,
+        "y": -520
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 源码节点模板 JSON 修复器。\n\n只输出修复后的完整 JSON 对象，不要 Markdown，不要解释。\n\n规则：\n1. 如果检查结果 pass=true，原样输出完整 JSON。\n2. 如果不通过，修复成顶层包含 nodes、edges、chatConfig 的完整工作流模板 JSON。\n3. 保证普通 workflow 包含 workflowStart 和 answerNode。\n4. 修复无效 flowNodeType、无效 edges、缺失 inputs/outputs。\n5. 所有 FastGPT 文本变量引用必须修复成 {{$nodeId.outputKey$}}，尤其 answerNode.text.value 必须是连续一行 FastGPT 文本插值字符串。\n6. 删除所有编造的模型、知识库 ID、datasetId、Webhook、Token、API Key、数据库密码。\n7. 把未知资源配置修成空字符串、null、空数组或省略。\n8. 删除 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 ID、假 Token。\n9. 如果 code 节点 return 对象字段未在 outputs 中声明，补充同名 dynamic 输出后再引用。\n10. 保留模板填写说明。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "文件链接",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "text_repair_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": "将在 stream 回复完毕后触发"
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "完整 JSON 修复 AI"
+      }
+    },
+    {
+      "nodeId": "final_normalize_workflow_json",
+      "name": "最终变量引用归一化",
+      "intro": "修复最终 JSON 中遗漏的 FastGPT 变量引用 $ 符号",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 5800,
+        "y": -520
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "这些变量会作为代码的运行的输入参数"
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "repairText",
+          "label": "repairText",
+          "required": true,
+          "value": [
+            "repair_ai",
+            "answerText"
+          ]
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js"
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ repairText }) {\n  function clean(text) {\n    return String(text || \"\").trim().replace(/^```json\\s*/i, \"\").replace(/^```\\s*/i, \"\").replace(/```$/i, \"\").trim();\n  }\n  function normalizeFastGptReferenceText(text) {\n    return String(text).replace(/{{\\s*\\$?([A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\$?\\s*}}/g, function (_, ref) {\n      return \"{{\" + \"$\" + ref + \"$\" + \"}}\";\n    });\n  }\n  function normalizeFastGptReferences(value) {\n    if (typeof value === \"string\") return normalizeFastGptReferenceText(value);\n    if (Array.isArray(value)) return value.map(normalizeFastGptReferences);\n    if (value && typeof value === \"object\") {\n      for (const key of Object.keys(value)) {\n        value[key] = normalizeFastGptReferences(value[key]);\n      }\n    }\n    return value;\n  }\n  const text = clean(repairText);\n  try {\n    const workflow = normalizeFastGptReferences(JSON.parse(text));\n    return { normalizedJsonText: JSON.stringify(workflow, null, 2) };\n  } catch (e) {\n    return { normalizedJsonText: normalizeFastGptReferenceText(text) };\n  }\n}"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": ""
+        },
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "完整响应数据",
+          "valueType": "object",
+          "type": "static"
+        },
+        {
+          "id": "normalizedJsonText",
+          "type": "dynamic",
+          "key": "normalizedJsonText",
+          "valueType": "string",
+          "label": "normalizedJsonText"
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "错误信息",
+          "valueType": "string",
+          "type": "error"
+        }
+      ],
+      "catchError": false,
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "最终变量引用归一化"
+      }
+    },
+    {
+      "nodeId": "answer",
+      "name": "指定回复",
+      "intro": "输出最终修复后的完整工作流模板 JSON",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 5640,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "value": "{{$final_normalize_workflow_json.normalizedJsonText$}}",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content"
+        }
+      ],
+      "outputs": [],
+      "_generatorNodeMetadata": {
+        "schema": "source_node_template_workflow_v1",
+        "purpose": "生成器自身节点说明；不作为 FastGPT 运行变量使用。",
+        "label": "指定回复"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "text_clarification_input",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_clarification_input-target-left"
+    },
+    {
+      "source": "text_clarification_input",
+      "target": "clarify_ai",
+      "sourceHandle": "text_clarification_input-source-right",
+      "targetHandle": "clarify_ai-target-left"
+    },
+    {
+      "source": "clarify_ai",
+      "target": "parse_clarification",
+      "sourceHandle": "clarify_ai-source-right",
+      "targetHandle": "parse_clarification-target-left"
+    },
+    {
+      "source": "parse_clarification",
+      "target": "clarification_gate",
+      "sourceHandle": "parse_clarification-source-right",
+      "targetHandle": "clarification_gate-target-left"
+    },
+    {
+      "source": "clarification_gate",
+      "target": "clarification_answer",
+      "sourceHandle": "clarification_gate-source-ELSE",
+      "targetHandle": "clarification_answer-target-left"
+    },
+    {
+      "source": "clarification_gate",
+      "target": "text_node_catalog",
+      "sourceHandle": "clarification_gate-source-IF",
+      "targetHandle": "text_node_catalog-target-left"
+    },
+    {
+      "source": "clarification_gate",
+      "target": "text_source_template_library",
+      "sourceHandle": "clarification_gate-source-IF",
+      "targetHandle": "text_source_template_library-target-left"
+    },
+    {
+      "source": "clarification_gate",
+      "target": "text_verified_json_library",
+      "sourceHandle": "clarification_gate-source-IF",
+      "targetHandle": "text_verified_json_library-target-left"
+    },
+    {
+      "source": "parse_clarification",
+      "target": "text_selection_input",
+      "sourceHandle": "parse_clarification-source-right",
+      "targetHandle": "text_selection_input-target-left"
+    },
+    {
+      "source": "text_node_catalog",
+      "target": "text_selection_input",
+      "sourceHandle": "text_node_catalog-source-right",
+      "targetHandle": "text_selection_input-target-left"
+    },
+    {
+      "source": "text_selection_input",
+      "target": "node_select_ai",
+      "sourceHandle": "text_selection_input-source-right",
+      "targetHandle": "node_select_ai-target-left"
+    },
+    {
+      "source": "node_select_ai",
+      "target": "text_nodes_input",
+      "sourceHandle": "node_select_ai-source-right",
+      "targetHandle": "text_nodes_input-target-left"
+    },
+    {
+      "source": "text_source_template_library",
+      "target": "text_nodes_input",
+      "sourceHandle": "text_source_template_library-source-right",
+      "targetHandle": "text_nodes_input-target-left"
+    },
+    {
+      "source": "text_verified_json_library",
+      "target": "text_nodes_input",
+      "sourceHandle": "text_verified_json_library-source-right",
+      "targetHandle": "text_nodes_input-target-left"
+    },
+    {
+      "source": "text_nodes_input",
+      "target": "nodes_ai",
+      "sourceHandle": "text_nodes_input-source-right",
+      "targetHandle": "nodes_ai-target-left"
+    },
+    {
+      "source": "node_select_ai",
+      "target": "text_edges_input",
+      "sourceHandle": "node_select_ai-source-right",
+      "targetHandle": "text_edges_input-target-left"
+    },
+    {
+      "source": "nodes_ai",
+      "target": "text_edges_input",
+      "sourceHandle": "nodes_ai-source-right",
+      "targetHandle": "text_edges_input-target-left"
+    },
+    {
+      "source": "text_edges_input",
+      "target": "edges_ai",
+      "sourceHandle": "text_edges_input-source-right",
+      "targetHandle": "edges_ai-target-left"
+    },
+    {
+      "source": "node_select_ai",
+      "target": "text_chat_config_input",
+      "sourceHandle": "node_select_ai-source-right",
+      "targetHandle": "text_chat_config_input-target-left"
+    },
+    {
+      "source": "nodes_ai",
+      "target": "text_chat_config_input",
+      "sourceHandle": "nodes_ai-source-right",
+      "targetHandle": "text_chat_config_input-target-left"
+    },
+    {
+      "source": "text_chat_config_input",
+      "target": "chat_config_ai",
+      "sourceHandle": "text_chat_config_input-source-right",
+      "targetHandle": "chat_config_ai-target-left"
+    },
+    {
+      "source": "nodes_ai",
+      "target": "merge_workflow_json",
+      "sourceHandle": "nodes_ai-source-right",
+      "targetHandle": "merge_workflow_json-target-left"
+    },
+    {
+      "source": "edges_ai",
+      "target": "merge_workflow_json",
+      "sourceHandle": "edges_ai-source-right",
+      "targetHandle": "merge_workflow_json-target-left"
+    },
+    {
+      "source": "chat_config_ai",
+      "target": "merge_workflow_json",
+      "sourceHandle": "chat_config_ai-source-right",
+      "targetHandle": "merge_workflow_json-target-left"
+    },
+    {
+      "source": "node_select_ai",
+      "target": "text_check_input",
+      "sourceHandle": "node_select_ai-source-right",
+      "targetHandle": "text_check_input-target-left"
+    },
+    {
+      "source": "merge_workflow_json",
+      "target": "text_check_input",
+      "sourceHandle": "merge_workflow_json-source-right",
+      "targetHandle": "text_check_input-target-left"
+    },
+    {
+      "source": "text_check_input",
+      "target": "check_ai",
+      "sourceHandle": "text_check_input-source-right",
+      "targetHandle": "check_ai-target-left"
+    },
+    {
+      "source": "node_select_ai",
+      "target": "text_repair_input",
+      "sourceHandle": "node_select_ai-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "merge_workflow_json",
+      "target": "text_repair_input",
+      "sourceHandle": "merge_workflow_json-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "check_ai",
+      "target": "text_repair_input",
+      "sourceHandle": "check_ai-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_repair_input",
+      "target": "repair_ai",
+      "sourceHandle": "text_repair_input-source-right",
+      "targetHandle": "repair_ai-target-left"
+    },
+    {
+      "source": "repair_ai",
+      "target": "final_normalize_workflow_json",
+      "sourceHandle": "repair_ai-source-right",
+      "targetHandle": "final_normalize_workflow_json-target-left"
+    },
+    {
+      "source": "final_normalize_workflow_json",
+      "target": "answer",
+      "sourceHandle": "final_normalize_workflow_json-source-right",
+      "targetHandle": "answer-target-left"
+    }
+  ],
+  "chatConfig": {
+    "variables": [],
+    "scheduledTriggerConfig": {
+      "cronString": "",
+      "timezone": "Etc/GMT-8",
+      "defaultPrompt": ""
+    },
+    "welcomeText": "#### FastGPT 源码节点模板生成器\n输入工作流目标后，系统会先判断需要哪些源码节点，再生成可导入模板 JSON；业务核心内容由你导入后填写。"
+  }
+}

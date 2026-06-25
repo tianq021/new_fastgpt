@@ -1,0 +1,9 @@
+/.agents/
+/.idea/
+/FastGPT-main/
+/FastGPT_防盗标识方案总结.md
+/new_fastgpt_clean_core.7z
+/目标.md
+
+__pycache__/
+*.pyc
