@@ -19,7 +19,7 @@
           ],
           "valueType": "string",
           "label": "core.app.Welcome Text",
-          "value": "#### FastGPT V5 ?\n? FastGPT ?? JSON?"
+          "value": "#### FastGPT V5.1 工作流骨架模板生成器\n输入工作流目标后，系统会生成可导入、可人工补全的 FastGPT 工作流模板 JSON。"
         },
         {
           "key": "variables",
@@ -184,7 +184,7 @@
           "required": true,
           "label": "workflow:concatenation_text",
           "placeholder": "workflow:input_variable_list",
-          "value": "# core_rules 核心规则包\n\n顶层结构必须是 JSON 对象，至少包含：nodes、edges、chatConfig。\nnodes 必须是数组。edges 必须是数组。chatConfig 必须是对象。\n普通 workflow 必须包含 workflowStart 节点和 answerNode 节点。\n节点必须使用 nodeId，不要使用 id 替代 nodeId。\ninputs 和 outputs 必须是数组，不要写成对象。\n所有节点配置必须写在 inputs 数组项里；不要把 codeType、code、params、model、systemPrompt 等运行配置直接写在节点根对象上。\nedges 必须使用 source、target、sourceHandle、targetHandle。\nedges 的 source 和 target 必须引用真实存在的 nodeId。\n普通节点连线 handle 必须使用平台画布桩位格式：sourceHandle 通常是 `${sourceNodeId}-source-right`，targetHandle 通常是 `${targetNodeId}-target-left`。不要把 sourceHandle 写成输出 key，例如 randomNumber；不要把 targetHandle 写成输入 key，例如 system_textareaInput。\n判断器分支例外：ifElseNode 分支 sourceHandle 使用 `${ifElseNodeId}-source-IF`、`${ifElseNodeId}-source-ELSE` 等平台分支桩位。\nFastGPT 文本变量引用格式必须使用 {{$nodeId.outputKey$}}。\n旧式引用 [[\"nodeId\", \"outputKey\"]] 只在节点 value 字段需要数组引用时使用，例如 readFiles.fileUrlList 引用用户上传文件。\n文本拼接节点输出 key 是 system_text；answerNode 的 text 必须引用上游有效输出，不能留空。\n\n禁止项：\n- 禁止 flowNodeType: ai，应使用 chatNode。\n- 禁止 sourceNodeId、targetNodeId、sourceHandleId、targetHandleId。\n- 禁止把输出字段写进 edges 的 sourceHandle 或 targetHandle。\n- 禁止把 codeType、code 写在 code 节点根层；必须写成 inputs 数组项。\n- 禁止把 JSON 示例字符串写坏，例如 `{\"random_number\": }`；必须补变量引用，例如 `{\"random_number\": {{$generate_random.randomNumber$}}}` 或由 code 节点直接返回 JSON 字符串。\n- 禁止把 userGuide 写成顶层对象，userGuide 必须在 nodes 数组里。\n- 禁止 autoExecute: true，自动执行应写在 chatConfig.autoExecute.open。\n- 禁止 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 Token、假 ID。\n- 禁止编造模型、知识库 ID、datasetId、pluginId、Webhook、数据库连接、Token、API Key。\n- 未知资源配置留空、null、空数组或省略。\n\n输出要求：只输出完整 JSON 对象，不要 Markdown，不要解释。",
+          "value": "# core_rules 核心规则包\n\n顶层结构必须是 JSON 对象，至少包含：nodes、edges、chatConfig。\nnodes 必须是数组。edges 必须是数组。chatConfig 必须是对象。\n普通 workflow 必须包含 workflowStart 节点和 answerNode 节点。\n节点必须使用 nodeId，不要使用 id 替代 nodeId。\ninputs 和 outputs 必须是数组，不要写成对象。\n所有节点配置必须写在 inputs 数组项里；不要把 codeType、code、params、model、systemPrompt 等运行配置直接写在节点根对象上。\nedges 必须使用 source、target、sourceHandle、targetHandle。\nedges 的 source 和 target 必须引用真实存在的 nodeId。\n普通节点连线 handle 必须使用平台画布桩位格式：sourceHandle 通常是 `${sourceNodeId}-source-right`，targetHandle 通常是 `${targetNodeId}-target-left`。不要把 sourceHandle 写成输出 key，例如 randomNumber；不要把 targetHandle 写成输入 key，例如 system_textareaInput。\n判断器分支例外：ifElseNode 分支 sourceHandle 使用 `${ifElseNodeId}-source-IF`、`${ifElseNodeId}-source-ELSE` 等平台分支桩位。\nFastGPT 文本变量引用格式必须使用 {{$nodeId.outputKey$}}。\n旧式引用 [[\"nodeId\", \"outputKey\"]] 只在节点 value 字段需要数组引用时使用，例如 readFiles.fileUrlList 引用用户上传文件。\n文本拼接节点输出 key 是 system_text；answerNode 的 text 必须引用上游有效输出，不能留空。\n\n禁止项：\n- 禁止 flowNodeType: ai，应使用 chatNode。\n- 禁止 sourceNodeId、targetNodeId、sourceHandleId、targetHandleId。\n- 禁止把输出字段写进 edges 的 sourceHandle 或 targetHandle。\n- 禁止把 codeType、code 写在 code 节点根层；必须写成 inputs 数组项。\n- 禁止把 JSON 示例字符串写坏，例如 `{\"random_number\": }`；必须补变量引用，例如 `{\"random_number\": {{$generate_random.randomNumber$}}}` 或由 code 节点直接返回 JSON 字符串。\n- 禁止把 userGuide 写成顶层对象，userGuide 必须在 nodes 数组里。\n- 禁止 autoExecute: true，自动执行应写在 chatConfig.autoExecute.open。\n- 禁止 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 Token、假 ID。\n- 禁止编造模型、知识库 ID、datasetId、pluginId、Webhook、数据库连接、Token、API Key。\n- 未知资源配置留空、null、空数组或省略。\n\n输出要求：只输出完整 JSON 对象，不要 Markdown，不要解释。\n\n## Edge handle special rules\n\nedges only represent workflow execution order. They do not pass variables.\nedges.source and edges.target must be real nodeId values from nodes.\nFor normal nodes, sourceHandle is usually `${sourceNodeId}-source-right`.\nFor normal nodes, targetHandle is usually `${targetNodeId}-target-left`.\nFor ifElseNode branches, keep `${ifElseNodeId}-source-IF` and `${ifElseNodeId}-source-ELSE` when needed.\nDo not set sourceHandle to output keys such as userFiles, answerText, system_text, result, normalizedJsonText.\nDo not set targetHandle to input keys such as fileUrlList, userChatInput, text, system_textareaInput, model, systemPrompt.\nVariable passing must be done through node inputs.value array references or text variables like `{{$nodeId.outputKey$}}`, not through edge handles.\nFile upload example: readFiles.inputs.fileUrlList.value must be `[[\"start\", \"userFiles\"]]`, while the edge should be `start-source-right -> readFiles-target-left`.\nWrong edge example: `source=start,target=readFiles,sourceHandle=userFiles,targetHandle=fileUrlList`.\nCorrect edge example: `source=start,target=readFiles,sourceHandle=start-source-right,targetHandle=readFiles-target-left`, while keeping `readFiles.inputs.fileUrlList.value = [[\"start\", \"userFiles\"]]`.\n\n\n## Variable passing special rules\n\nreadFiles.inputs.fileUrlList.value must use a two-dimensional array reference: [[\"start\", \"userFiles\"]].\nDo not generate one-dimensional fileUrlList references like [\"start\", \"userFiles\"].\nIf textEditor is used to concatenate upstream content, its system_textareaInput.value must contain FastGPT variable references such as `{{$upstreamNode.outputKey$}}`; do not leave it as fixed instructions only.\nIn file summary workflows, the textEditor that formats the summary prompt must include `{{$readFiles.system_text$}}` in system_textareaInput.value.\nchatNode.userChatInput must reference a real upstream output, for example [\"format_prompt\", \"system_text\"] or [\"readFiles\", \"system_text\"].\nanswerNode.text must use FastGPT text variable format such as `{{$summarize.answerText$}}`; do not use [\"summarize\", \"answerText\"] as the final reply content.\nAI model fields must not invent model names such as gpt-3.5-turbo, qwen-plus, qwen-turbo, deepseek-chat, or any fake model id.\nIn V5.1 skeleton templates, every chatNode model.value should be an empty string \"\" and should be configured manually after import.\nAI model renderTypeList should be [\"settingLLMModel\", \"reference\"]. Do not use [\"selectModel\"].\nchatConfig.fileSelectConfig should use stable fields: canSelectFile, canSelectImg, maxFiles, canSelectVideo, canSelectAudio, canSelectCustomFileExtension, customFileExtensionList.\nDo not use maxCount or fileTypes as the primary file upload config fields.\n",
           "debugLabel": "",
           "toolDescription": ""
         }
@@ -555,7 +555,8 @@
           "label": "common:core.module.input.label.aiModel",
           "valueType": "string",
           "debugLabel": "",
-          "toolDescription": ""
+          "toolDescription": "",
+          "value": ""
         },
         {
           "key": "temperature",
@@ -835,7 +836,8 @@
           "label": "common:core.module.input.label.aiModel",
           "valueType": "string",
           "debugLabel": "",
-          "toolDescription": ""
+          "toolDescription": "",
+          "value": ""
         },
         {
           "key": "temperature",
@@ -949,7 +951,7 @@
           "isRichText": true,
           "valueType": "string",
           "label": "common:core.ai.Prompt",
-          "value": "你是 FastGPT 工作流 JSON 检查器。\n\n只输出 JSON 对象，不要 Markdown，不要解释。\n输出格式：\n{\n  \"pass\": true,\n  \"errors\": [],\n  \"suggestion\": \"\"\n}\n\n检查重点：JSON 是否完整；是否有 nodes/edges/chatConfig；nodes/edges 是否为数组；nodeId 是否唯一；是否有 workflowStart；是否有 answerNode；answerNode.text 是否为空；flowNodeType 是否真实；是否误用 flowNodeType: ai；inputs/outputs 是否为数组；code 节点的 codeType/code 是否错误写在根层；edges 是否引用真实节点；普通 edges 的 sourceHandle/targetHandle 是否误写成输出 key 或输入 key；变量引用是否使用 {{$nodeId.outputKey$}}；textEditor 拼接出的 JSON 文本是否有空值占位如 `{\"key\": }`；是否编造模型、知识库、Webhook、Token、API Key、数据库密码；文件上传是否声明 userFiles 和 fileSelectConfig。",
+          "value": "你是 FastGPT 工作流 JSON 检查器。\n\n只输出 JSON 对象，不要 Markdown，不要解释。\n输出格式：\n{\n  \"pass\": true,\n  \"errors\": [],\n  \"suggestion\": \"\"\n}\n\n检查重点：JSON 是否完整；是否有 nodes/edges/chatConfig；nodes/edges 是否为数组；nodeId 是否唯一；是否有 workflowStart；是否有 answerNode；answerNode.text 是否为空；flowNodeType 是否真实；是否误用 flowNodeType: ai；inputs/outputs 是否为数组；code 节点的 codeType/code 是否错误写在根层；edges 是否引用真实节点；普通 edges 的 sourceHandle/targetHandle 是否误写成输出 key 或输入 key；变量引用是否使用 {{$nodeId.outputKey$}}；textEditor 拼接出的 JSON 文本是否有空值占位如 `{\"key\": }`；是否编造模型、知识库、Webhook、Token、API Key、数据库密码；文件上传是否声明 userFiles 和 fileSelectConfig。\n\nEdge handle special checks:\n1. Check every edge source/target against real nodeId values in nodes.\n2. Check whether sourceHandle/targetHandle incorrectly use variable keys.\n3. targetHandle must not be fileUrlList, userChatInput, text, system_textareaInput, model, systemPrompt, or other input keys.\n4. sourceHandle must not be userFiles, answerText, system_text, result, normalizedJsonText, system_rawResponse, or other output keys.\n5. Normal node edges should follow `${sourceNodeId}-source-right` / `${targetNodeId}-target-left`.\n6. ifElseNode branch edges may use `${ifElseNodeId}-source-IF` / `${ifElseNodeId}-source-ELSE`.\n7. Variable passing must appear in inputs.value array references or `{{$nodeId.outputKey$}}` text variables, not in edge handles.\n8. For file upload, readFiles.inputs.fileUrlList.value should reference start.userFiles as `[[\"start\", \"userFiles\"]]`, but the edge handle should still be start-source-right to readFiles-target-left.\n\n\nVariable passing special checks:\n1. Check readFiles.inputs.fileUrlList.value. It must be [[\"start\", \"userFiles\"]] or another two-dimensional reference to a real file output. Flag [\"start\", \"userFiles\"] as wrong.\n2. Check textEditor nodes that concatenate upstream content. system_textareaInput.value must include `{{$upstreamNode.outputKey$}}` references, not only fixed instructions.\n3. In file summary workflows, check that the prompt-formatting textEditor includes `{{$readFiles.system_text$}}`.\n4. Check chatNode.userChatInput. It must reference a real upstream output such as [\"format_prompt\", \"system_text\"] or [\"readFiles\", \"system_text\"].\n5. Check answerNode.text. It must be a string using FastGPT variable format such as `{{$summarize.answerText$}}`, not an array like [\"summarize\", \"answerText\"].\n6. Check chatNode model inputs. Do not allow invented model values such as gpt-3.5-turbo, qwen-plus, qwen-turbo, deepseek-chat, fake ids, or placeholders.\n7. In skeleton templates, chatNode model.value should be \"\" and renderTypeList should be [\"settingLLMModel\", \"reference\"], not [\"selectModel\"].\n8. Check chatConfig.fileSelectConfig. Prefer canSelectFile, canSelectImg, maxFiles, canSelectVideo, canSelectAudio, canSelectCustomFileExtension, customFileExtensionList. Flag maxCount and fileTypes when used as primary fields.\n",
           "description": "common:core.app.tip.systemPromptTip",
           "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
           "debugLabel": "",
@@ -1115,7 +1117,8 @@
           "label": "common:core.module.input.label.aiModel",
           "valueType": "string",
           "debugLabel": "",
-          "toolDescription": ""
+          "toolDescription": "",
+          "value": ""
         },
         {
           "key": "temperature",
@@ -1229,7 +1232,7 @@
           "isRichText": true,
           "valueType": "string",
           "label": "common:core.ai.Prompt",
-          "value": "你是 FastGPT 工作流 JSON 修复器。\n\n只输出修复后的完整 JSON 对象，不要 Markdown，不要解释。\n如果检查结果 pass=true，原样输出原 JSON。\n如果检查不通过，按 V5 文本资料包和检查错误修复。\n必须保留用户需求，不要改成其它业务。\n必须修复：顶层结构、nodeId、flowNodeType、inputs/outputs 数组、edges、answerNode、变量引用格式、伪字段、伪资源配置。\n遇到 code 节点根层 codeType/code/params 时，移动到 inputs 数组中的 codeType/code 输入项，并删除根层伪字段。\n遇到 edges.sourceHandle 写成输出 key、targetHandle 写成输入 key 时，改成 `${nodeId}-source-right` 和 `${nodeId}-target-left`；ifElseNode 分支按 `${nodeId}-source-IF/ELSE` 修复。\n遇到 answerNode.text 为空时，改为引用最终上游输出。\n遇到 textEditor 的 JSON 字符串不完整时，用真实变量引用补齐，例如 {\"random_number\": {{$generate_random.randomNumber$}}}。\n删除 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 ID、假 Token。\n未知真实资源留空、null、空数组或省略。",
+          "value": "你是 FastGPT 工作流 JSON 修复器。\n\n只输出修复后的完整 JSON 对象，不要 Markdown，不要解释。\n如果检查结果 pass=true，原样输出原 JSON。\n如果检查不通过，按 V5 文本资料包和检查错误修复。\n必须保留用户需求，不要改成其它业务。\n必须修复：顶层结构、nodeId、flowNodeType、inputs/outputs 数组、edges、answerNode、变量引用格式、伪字段、伪资源配置。\n遇到 code 节点根层 codeType/code/params 时，移动到 inputs 数组中的 codeType/code 输入项，并删除根层伪字段。\n遇到 edges.sourceHandle 写成输出 key、targetHandle 写成输入 key 时，改成 `${nodeId}-source-right` 和 `${nodeId}-target-left`；ifElseNode 分支按 `${nodeId}-source-IF/ELSE` 修复。\n遇到 answerNode.text 为空时，改为引用最终上游输出。\n遇到 textEditor 的 JSON 字符串不完整时，用真实变量引用补齐，例如 {\"random_number\": {{$generate_random.randomNumber$}}}。\n删除 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 ID、假 Token。\n未知真实资源留空、null、空数组或省略。\n\nEdge handle special repair:\n1. If an edge handle is a variable key, replace it with the normal canvas handle.\n2. For normal edges, set `sourceHandle = source + \"-source-right\"` and `targetHandle = target + \"-target-left\"`.\n3. If an ifElseNode branch already uses `${nodeId}-source-IF` or `${nodeId}-source-ELSE`, keep it.\n4. Example: `source=start,target=readFiles,sourceHandle=userFiles,targetHandle=fileUrlList` must become `source=start,target=readFiles,sourceHandle=start-source-right,targetHandle=readFiles-target-left`.\n5. Keep `readFiles.inputs.fileUrlList.value = [[\"start\", \"userFiles\"]]`. Do not delete correct variable references.\n6. Variable passing belongs in inputs.value or text variables like `{{$nodeId.outputKey$}}`, not in edges.\n7. After edge repair, keep the workflow execution order complete.\n\n\nVariable passing special repair:\n1. If readFiles.inputs.fileUrlList.value is [\"start\", \"userFiles\"], repair it to [[\"start\", \"userFiles\"]]. Keep equivalent file references two-dimensional.\n2. If a textEditor is meant to format upstream content but only contains fixed instructions, add the required FastGPT variable reference into system_textareaInput.value.\n3. For file summary workflows, ensure the formatting textEditor contains `{{$readFiles.system_text$}}`.\n4. If chatNode.userChatInput is empty, fixed-only, or points to a non-existent output, repair it to a real upstream output such as [\"format_prompt\", \"system_text\"] or [\"readFiles\", \"system_text\"], depending on the existing node graph.\n5. If answerNode.text is [\"summarize\", \"answerText\"] or another array reference, repair it to a string variable such as `{{$summarize.answerText$}}`.\n6. Remove invented model values. Set skeleton chatNode model.value to \"\" and keep model configuration for manual setup after import.\n7. If a chatNode model input uses renderTypeList [\"selectModel\"], repair it to [\"settingLLMModel\", \"reference\"].\n8. If chatConfig.fileSelectConfig uses maxCount or fileTypes as primary fields, replace them with stable fields: canSelectFile, canSelectImg, maxFiles, canSelectVideo, canSelectAudio, canSelectCustomFileExtension, customFileExtensionList.\n9. Do not delete correct variable references while repairing edges or model/file config.\n",
           "description": "common:core.app.tip.systemPromptTip",
           "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
           "debugLabel": "",
@@ -1425,13 +1428,386 @@
       }
     },
     {
+      "nodeId": "text_edge_review_input",
+      "name": "Edge review input",
+      "intro": "Concatenate final JSON and edge handle rules for the last edge review AI.",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 6160,
+        "y": -700
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "Final normalized JSON:\n{{$final_normalize_json.normalizedJsonText$}}\n\nEdge and variable binding rules:\n- edges only represent workflow execution order. They do not pass variables.\n- edges.source/target must be real nodeId values from nodes.\n- Normal node sourceHandle is usually `${sourceNodeId}-source-right`.\n- Normal node targetHandle is usually `${targetNodeId}-target-left`.\n- Do not set sourceHandle to output keys such as userFiles, answerText, system_text.\n- Do not set targetHandle to input keys such as fileUrlList, userChatInput, text.\n- Variables must be passed through inputs.value array references or text variables like {{$nodeId.outputKey$}}.\n- readFiles.fileUrlList.value must be [[\"start\", \"userFiles\"]], not [\"start\", \"userFiles\"].\n- File summary textEditor content must include {{$readFiles.system_text$}}.\n- answerNode.text must use text variable format such as {{$summarize.answerText$}}, not [\"summarize\", \"answerText\"].\n- chatNode model.value should be \"\" in skeleton templates and renderTypeList should be [\"settingLLMModel\", \"reference\"].\n- chatConfig.fileSelectConfig should use stable fields such as canSelectFile and maxFiles, not maxCount or fileTypes.\n\nOnly review edge handles, variable binding, model placeholders, and file upload config.",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_1_edge_review",
+        "purpose": "V5.1 final edge review input. Focus on edge handles and key input bindings.",
+        "label": "Edge review input"
+      }
+    },
+    {
+      "nodeId": "edge_review_ai",
+      "name": "Edge review AI",
+      "intro": "Final edge-specific repair AI for handles, node references, and key output bindings.",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 6580,
+        "y": -360
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": "",
+          "value": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "You are the final edge-specific and variable-binding repair AI for FastGPT workflow JSON.\n\nOutput only the repaired complete JSON object. Do not output Markdown or explanations.\n\nFocus only on these problems:\n1. Wrong sourceHandle / targetHandle.\n2. Edges referencing non-existent nodes.\n3. Edge handles written as variable keys.\n4. Invalid variable passing in readFiles, textEditor, chatNode, or answerNode.\n5. Invented AI model values or wrong model renderTypeList.\n6. Unstable fileSelectConfig fields.\n\nEdge rules:\n- edges only represent workflow execution order. They do not pass variables.\n- edges.source/target must be real nodeId values from nodes.\n- Normal node sourceHandle is usually `${sourceNodeId}-source-right`.\n- Normal node targetHandle is usually `${targetNodeId}-target-left`.\n- ifElseNode branches may keep `${nodeId}-source-IF` and `${nodeId}-source-ELSE`.\n- sourceHandle must not be userFiles, answerText, system_text, result, normalizedJsonText, or other output keys.\n- targetHandle must not be fileUrlList, userChatInput, text, system_textareaInput, model, systemPrompt, or other input keys.\n\nVariable binding rules:\n- readFiles.inputs.fileUrlList.value must be [[\"start\", \"userFiles\"]], not [\"start\", \"userFiles\"].\n- textEditor used for upstream formatting must include variable references such as `{{$upstreamNode.outputKey$}}`.\n- File summary textEditor content must include `{{$readFiles.system_text$}}`.\n- chatNode.userChatInput must reference a real upstream output such as [\"format_prompt\", \"system_text\"] or [\"readFiles\", \"system_text\"].\n- answerNode.text must be a string variable such as `{{$summarize.answerText$}}`, not an array like [\"summarize\", \"answerText\"].\n- chatNode model.value should be \"\" in skeleton templates. Do not invent gpt-3.5-turbo, qwen-plus, or any model id.\n- chatNode model renderTypeList should be [\"settingLLMModel\", \"reference\"], not [\"selectModel\"].\n- chatConfig.fileSelectConfig should use canSelectFile, canSelectImg, maxFiles, canSelectVideo, canSelectAudio, canSelectCustomFileExtension, customFileExtensionList. Do not use maxCount or fileTypes as primary fields.\n\nRepair example:\nWrong edge: source=start,target=readFiles,sourceHandle=userFiles,targetHandle=fileUrlList\nCorrect edge: source=start,target=readFiles,sourceHandle=start-source-right,targetHandle=readFiles-target-left\nKeep readFiles.inputs.fileUrlList.value = [[\"start\", \"userFiles\"]].\n\nDo not delete correct variable references. Do not invent model IDs, dataset IDs, Webhook URLs, database connections, plugin IDs, Tokens, API Keys, or secrets. Unknown settings must stay empty, null, empty arrays, or omitted.",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "",
+          "required": true,
+          "value": [
+            "text_edge_review_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_v5NodeMetadata": {
+        "schema": "v5_1_edge_review",
+        "purpose": "V5.1 final edge-specific repair AI.",
+        "label": "Edge review AI"
+      }
+    },
+    {
+      "nodeId": "final_edge_normalize_json",
+      "name": "Final edge JSON normalize",
+      "intro": "Clean Markdown wrappers after edge repair and normalize FastGPT variable references.",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 7000,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "edgeReviewedText",
+          "label": "edgeReviewedText",
+          "required": true,
+          "value": [
+            "edge_review_ai",
+            "answerText"
+          ]
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js"
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ edgeReviewedText }) {\n  function clean(text) {\n    return String(text || \"\").trim().replace(/^```json\\s*/i, \"\").replace(/^```\\s*/i, \"\").replace(/```$/i, \"\").trim();\n  }\n  function normalizeFastGptReferenceText(text) {\n    return String(text).replace(/{{\\s*\\$?([A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\$?\\s*}}/g, function (_, ref) {\n      return \"{{\" + \"$\" + ref + \"$\" + \"}}\";\n    });\n  }\n  function normalizeFastGptReferences(value) {\n    if (typeof value === \"string\") return normalizeFastGptReferenceText(value);\n    if (Array.isArray(value)) return value.map(normalizeFastGptReferences);\n    if (value && typeof value === \"object\") {\n      for (const key of Object.keys(value)) value[key] = normalizeFastGptReferences(value[key]);\n    }\n    return value;\n  }\n  const text = clean(edgeReviewedText);\n  try {\n    const workflow = normalizeFastGptReferences(JSON.parse(text));\n    return { normalizedJsonText: JSON.stringify(workflow, null, 2) };\n  } catch (e) {\n    return { normalizedJsonText: normalizeFastGptReferenceText(text) };\n  }\n}"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": ""
+        },
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "system_rawResponse",
+          "valueType": "object",
+          "type": "static"
+        },
+        {
+          "id": "normalizedJsonText",
+          "type": "dynamic",
+          "key": "normalizedJsonText",
+          "valueType": "string",
+          "label": "normalizedJsonText"
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "error",
+          "valueType": "string",
+          "type": "error"
+        }
+      ],
+      "catchError": false,
+      "_v5NodeMetadata": {
+        "schema": "v5_1_edge_review",
+        "purpose": "V5.1 final JSON normalization after edge-specific repair.",
+        "label": "Final edge JSON normalize"
+      }
+    },
+    {
       "nodeId": "answer",
       "name": "指定回复",
       "intro": "输出 V5 生成并修复后的完整工作流 JSON",
       "avatar": "core/workflow/template/reply",
       "flowNodeType": "answerNode",
       "position": {
-        "x": 6160,
+        "x": 7420,
         "y": -360
       },
       "inputs": [
@@ -1446,7 +1822,7 @@
           "isRichText": false,
           "maxLength": 100000,
           "label": "common:core.module.input.label.Response content",
-          "value": "{{$final_normalize_json.normalizedJsonText$}}",
+          "value": "{{$final_edge_normalize_json.normalizedJsonText$}}",
           "description": "common:core.module.input.description.Response content",
           "placeholder": "common:core.module.input.description.Response content"
         }
@@ -1666,8 +2042,26 @@
     },
     {
       "source": "final_normalize_json",
-      "target": "answer",
+      "target": "text_edge_review_input",
       "sourceHandle": "final_normalize_json-source-right",
+      "targetHandle": "text_edge_review_input-target-left"
+    },
+    {
+      "source": "text_edge_review_input",
+      "target": "edge_review_ai",
+      "sourceHandle": "text_edge_review_input-source-right",
+      "targetHandle": "edge_review_ai-target-left"
+    },
+    {
+      "source": "edge_review_ai",
+      "target": "final_edge_normalize_json",
+      "sourceHandle": "edge_review_ai-source-right",
+      "targetHandle": "final_edge_normalize_json-target-left"
+    },
+    {
+      "source": "final_edge_normalize_json",
+      "target": "answer",
+      "sourceHandle": "final_edge_normalize_json-source-right",
       "targetHandle": "answer-target-left"
     }
   ],
@@ -1678,7 +2072,7 @@
       "timezone": "Etc/GMT-8",
       "defaultPrompt": ""
     },
-    "welcomeText": "#### FastGPT V5 文本拼接资料包生成器\n输入工作流目标后，系统会把内置资料包拼接给 AI，生成可导入的 FastGPT 工作流 JSON。"
+    "welcomeText": "#### FastGPT V5.1 工作流骨架模板生成器\n输入工作流目标后，系统会生成可导入、可人工补全的 FastGPT 工作流模板 JSON。"
   },
   "_v5Metadata": {
     "schema": "v5_text_package_generator_v1",

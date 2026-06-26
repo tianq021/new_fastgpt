@@ -1,12 +1,31 @@
-# FastGPT 工作流模板生成器 V5 目标
+# FastGPT 工作流模板生成器 V5 / V5.1 目标
 
 ## 当前目标
 
-V5 的目标重新回到“文本拼接写入节点模板”的路线。
+V5 当前已经存在实验性工作流 JSON：
+
+```text
+workflow_template_generator_V5/fastgpt_workflow_template_generator_v5.json
+```
+
+该 JSON 是实验性生成器，用于验证“文本拼接资料包 + AI 生成 + AI 检查 + AI 修复”的工作流模板生成路线。
+
+V5.1 的目标调整为：骨架模板生成器 + 连线专项自检修复。
+
+也就是说，V5.1 不再追求一次性生成完整可投产的 FastGPT 业务工作流 JSON，而是生成“大致可导入、可参考、可人工补全”的工作流骨架模板，并重点增强对 FastGPT 连线错误的识别和修复能力。
+
+重点修复的问题包括：
+
+- `sourceHandle` 被错误写成输出变量 key，例如 `userFiles`、`answerText`、`system_text`。
+- `targetHandle` 被错误写成输入变量 key，例如 `fileUrlList`、`userChatInput`、`text`。
+- 把变量传值误写到 `edges` 里，而不是写到节点 `inputs.value` 或文本变量 `{{$nodeId.outputKey$}}` 中。
+- 普通节点连线没有使用 `nodeId-source-right` / `nodeId-target-left` 这类平台连接点。
+
+V5.1 输出重点是结构清楚、节点合理、方便人工配置的模板，而不是完整业务 JSON。
 
 也就是说，V5 暂时不优先沿用 V4 的源码轻量索引思路，而是把生成 FastGPT 工作流所需的节点模板、节点说明、输入输出规则、连线规则和自检规则，整理成可直接拼接进工作流节点提示词或文本节点中的模板文本。
 
-更具体地说，V5 要把项目里的文档、结构说明、提示词、已测 JSON、节点模板和错误自检规则，整理成工作流内部可读取的静态资料。最终目标是让 AI 模型运行时能根据这些内置资料，生成对应的 FastGPT 工作流 JSON。
+更具体地说，V5 要把项目里的文档、结构说明、提示词、已测 JSON、节点模板和错误自检规则，整理成工作流内部可读取的静态资料。V5.1 则在此基础上，把最终输出定位为可导入、可人工补全的 FastGPT 工作流模板 JSON，并增加连线专项自检修复步骤。
 
 ## 工作边界
 
@@ -42,7 +61,9 @@ V5 可以参考项目内任何有帮助的文件，但所有产物必须落在 `
 - 节点模板文本要尽量清晰、稳定、可复用。
 - 优先覆盖常用、已测、可导入的节点结构。
 - 对复杂节点先写规则和注意事项，再逐步补模板。
-- 保持输出目标为可导入 FastGPT 的完整工作流 JSON。
+- 输出目标改为可导入、可参考、可人工补全的 FastGPT 工作流模板 JSON。
+- 不追求完整业务流，不自动补齐真实模型、知识库、Webhook、数据库、插件、Token、API Key 或 secret。
+- 连线检查要作为 V5.1 的重点能力，特别检查 `sourceHandle` / `targetHandle` 是否误用了变量 key。
 - 所有模板文本必须能追溯到平台源码、当前规则文档或已测 JSON。
 - 不凭空编造模型、知识库 ID、Webhook、数据库连接、插件 ID、Token、API Key 或其它真实资源。
 
@@ -54,7 +75,15 @@ V5 的重点是把节点模板本身整理成文本内容，通过文本拼接�
 
 ## 当前边界
 
-当前只新建目标文档，不创建构建脚本，不生成工作流 JSON，不迁移 V4 内容。
+当前 V5 已有实验性 JSON。后续修改优先围绕该 JSON 的文本资料包、检查提示词、修复提示词和最终归一化链路进行。
+
+V5.1 的修改边界：
+
+1. 可以修改 `workflow_template_generator_V5/README.md`。
+2. 可以修改 `workflow_template_generator_V5/fastgpt_workflow_template_generator_v5.json`。
+3. 不修改 V2、V3、V4。
+4. 不修改 `FastGPT-main/`、`new_fastgpt_clean_core/`、`fastgpt_发布包/`。
+5. 不追求完整业务 JSON，只生成可导入、可人工补全的模板。
 
 后续再决定：
 
