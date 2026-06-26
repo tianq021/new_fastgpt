@@ -2,7 +2,7 @@
 
 ## 最终定位
 
-`workflow_template_generator` 是当前唯一保留的生成工作流 JSON 的源码目录。
+`workflow_template_generator_V4` 是当前主线生成工作流 JSON 的源码目录；V3 保留为稳定备份。
 
 目录只保留三个文件：
 
@@ -259,14 +259,14 @@ FastGPT 源码中关键结构是：
 在仓库根目录运行：
 
 ```powershell
-python workflow_template_generator\build_workflow_template_generator.py
+python workflow_template_generator_V4\build_workflow_template_generator.py
 ```
 
 输出：
 
 ```text
-workflow_template_generator/fastgpt_workflow_template_generator.json
-workflow_template_generator/README.md
+workflow_template_generator_V4/fastgpt_workflow_template_generator.json
+workflow_template_generator_V4/README.md
 ```
 
 ## 使用方式

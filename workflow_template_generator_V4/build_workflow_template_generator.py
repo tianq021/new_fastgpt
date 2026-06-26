@@ -102,8 +102,9 @@ def node_catalog_text() -> str:
 
 def source_template_library_text() -> str:
     chunks = [
-        "FastGPT 源码节点模板库。\n",
+        "FastGPT 源码节点模板库轻量索引。\n",
         "使用方式：nodes AI 必须参考这些源码定义生成 StoreNodeItemType 节点；不要编造源码中不存在的 flowNodeType、input key 或 output key。\n",
+        "注意：V4 引用 template/system 下所有节点模板，但这里只内置轻量源码摘要，避免导入后页面过重导致无法进入。\n",
     ]
     for path in SOURCE_CODE_FILES:
         rel = path.relative_to(ROOT).as_posix()
@@ -914,7 +915,7 @@ def build_readme() -> str:
 
 ## 最终定位
 
-`workflow_template_generator` 是当前唯一保留的生成工作流 JSON 的源码目录。
+`workflow_template_generator_V4` 是当前主线生成工作流 JSON 的源码目录；V3 保留为稳定备份。
 
 目录只保留三个文件：
 
@@ -988,6 +989,8 @@ def build_readme() -> str:
 V3 保留为稳定版；V4 在 V3 的基础上把源码引用范围扩展到 FastGPT workflow 下的核心类型、枚举、输入输出定义，以及 `template/system` 目录中的所有 `.ts/.tsx` 节点模板文件。
 
 V4 的目标不是让模型盲目生成所有复杂节点，而是让模型在需要时能查到所有源码节点模板，再按需求选择最少、最清晰的节点组合。
+
+为了避免工作流 JSON 过大导致平台能保存但进入页面卡住，V4 不再把每个源码文件全文塞进节点，而是内置全节点源码轻量索引：保留文件路径、首尾关键定义和节点选择规则。完整源码仍以 `FastGPT-main` 为依据。
 
 当前 V4 自动引用：
 
@@ -1102,14 +1105,14 @@ FastGPT 源码中关键结构是：
 在仓库根目录运行：
 
 ```powershell
-python workflow_template_generator\\build_workflow_template_generator.py
+python workflow_template_generator_V4\\build_workflow_template_generator.py
 ```
 
 输出：
 
 ```text
-workflow_template_generator/fastgpt_workflow_template_generator.json
-workflow_template_generator/README.md
+workflow_template_generator_V4/fastgpt_workflow_template_generator.json
+workflow_template_generator_V4/README.md
 ```
 
 ## 使用方式

@@ -1,0 +1,1689 @@
+{
+  "nodes": [
+    {
+      "nodeId": "userGuide",
+      "name": "common:core.module.template.system_config",
+      "intro": "common:core.module.template.system_config_info",
+      "avatar": "core/workflow/template/systemConfig",
+      "flowNodeType": "userGuide",
+      "position": {
+        "x": 120,
+        "y": -520
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "welcomeText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "core.app.Welcome Text",
+          "value": "#### FastGPT V5 ?\n? FastGPT ?? JSON?"
+        },
+        {
+          "key": "variables",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "core.app.Chat Variable",
+          "value": []
+        },
+        {
+          "key": "questionGuide",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "core.app.Question Guide",
+          "value": {
+            "open": false
+          }
+        },
+        {
+          "key": "tts",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "type": "web"
+          }
+        },
+        {
+          "key": "whisper",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "open": false,
+            "autoSend": false,
+            "autoTTSResponse": false
+          }
+        },
+        {
+          "key": "scheduleTrigger",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": null
+        }
+      ],
+      "outputs": [],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "系统配置"
+      }
+    },
+    {
+      "nodeId": "start",
+      "name": "流程开始",
+      "intro": "接收用户要生成的 FastGPT 工作流需求",
+      "avatar": "core/workflow/template/workflowStart",
+      "flowNodeType": "workflowStart",
+      "position": {
+        "x": 620,
+        "y": -360
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "required": true,
+          "toolDescription": "",
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "key": "userChatInput",
+          "label": "common:core.module.input.label.user question",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "流程开始"
+      }
+    },
+    {
+      "nodeId": "text_catalog",
+      "name": "资料目录文本拼接",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "V5 资料包目录：\ncore_rules：所有工作流必须使用，包含顶层结构、变量引用、禁止项、自检硬规则。\nnode_templates：所有工作流必须使用，包含常用节点真实结构片段。\nfile_upload：文件上传、文档解析、AI 总结场景使用。\nform：表单输入、结构化收集场景使用。\nbranch：判断器、条件分支、用户选择场景使用。\ncode：代码运行、数据清洗、格式转换、校验场景使用。\ntool_webhook：Webhook、工具调用、数据库、外部系统连接场景使用。\nexamples：已测 JSON 结构参考，只作结构参考，不照抄私有配置。\n\nV5 当前采用全资料包输入，后续可改成分类后按需拼接。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "资料目录"
+      }
+    },
+    {
+      "nodeId": "text_core_rules",
+      "name": "核心规则资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -620
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# core_rules 核心规则包\n\n顶层结构必须是 JSON 对象，至少包含：nodes、edges、chatConfig。\nnodes 必须是数组。edges 必须是数组。chatConfig 必须是对象。\n普通 workflow 必须包含 workflowStart 节点和 answerNode 节点。\n节点必须使用 nodeId，不要使用 id 替代 nodeId。\ninputs 和 outputs 必须是数组，不要写成对象。\nedges 必须使用 source、target、sourceHandle、targetHandle。\nedges 的 source 和 target 必须引用真实存在的 nodeId。\nFastGPT 文本变量引用格式必须使用 {{$nodeId.outputKey$}}。\n旧式引用 [[\"nodeId\", \"outputKey\"]] 只在节点 value 字段需要数组引用时使用。\n\n禁止项：\n- 禁止 flowNodeType: ai，应使用 chatNode。\n- 禁止 sourceNodeId、targetNodeId、sourceHandleId、targetHandleId。\n- 禁止把 userGuide 写成顶层对象，userGuide 必须在 nodes 数组里。\n- 禁止 autoExecute: true，自动执行应写在 chatConfig.autoExecute.open。\n- 禁止 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 Token、假 ID。\n- 禁止编造模型、知识库 ID、datasetId、pluginId、Webhook、数据库连接、Token、API Key。\n- 未知资源配置留空、null、空数组或省略。\n\n输出要求：只输出完整 JSON 对象，不要 Markdown，不要解释。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "核心规则"
+      }
+    },
+    {
+      "nodeId": "text_node_templates",
+      "name": "节点模板资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -340
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# node_templates 常用节点模板包\n\nworkflowStart 节点：\n{\n  \"nodeId\": \"start\",\n  \"name\": \"流程开始\",\n  \"avatar\": \"core/workflow/template/workflowStart\",\n  \"flowNodeType\": \"workflowStart\",\n  \"position\": {\"x\": 800, \"y\": -300},\n  \"version\": \"481\",\n  \"inputs\": [{\"key\": \"userChatInput\", \"renderTypeList\": [\"reference\", \"textarea\"], \"valueType\": \"string\", \"label\": \"workflow:user_question\", \"required\": true}],\n  \"outputs\": [{\"id\": \"userChatInput\", \"key\": \"userChatInput\", \"type\": \"static\", \"valueType\": \"string\"}]\n}\n\nanswerNode 节点：\n{\n  \"nodeId\": \"answer\",\n  \"name\": \"指定回复\",\n  \"avatar\": \"core/workflow/template/reply\",\n  \"flowNodeType\": \"answerNode\",\n  \"position\": {\"x\": 2200, \"y\": -300},\n  \"inputs\": [{\"key\": \"text\", \"renderTypeList\": [\"textarea\", \"reference\"], \"valueType\": \"any\", \"required\": true, \"isRichText\": false, \"maxLength\": 100000, \"value\": \"{{$aiChat.answerText$}}\"}],\n  \"outputs\": []\n}\n\nchatNode 节点要点：flowNodeType 必须是 chatNode；模型输入 key 为 model；用户输入 key 为 userChatInput；常用输出为 answerText、history、reasoningText、system_error_text。\ntextEditor 节点要点：flowNodeType 为 textEditor；输入 key 为 system_textareaInput；输出 key 为 system_text。\nreadFiles 节点要点：flowNodeType 为 readFiles；输入 key 为 fileUrlList；输出 key 为 system_text。\ncode 节点要点：flowNodeType 为 code；codeType 只写 js 或 py；main 函数 return 对象；return 字段必须在 outputs 中声明。\nifElseNode 要点：flowNodeType 为 ifElseNode；分支连线 sourceHandle 常见为 nodeId-source-IF / nodeId-source-ELSE。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "节点模板"
+      }
+    },
+    {
+      "nodeId": "text_file_upload_package",
+      "name": "文件上传资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": -60
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# file_upload 文件上传与文档解析包\n\n文件上传工作流必须：\n1. workflowStart.outputs 增加 userFiles，valueType 为 arrayString。\n2. chatConfig.fileSelectConfig.canSelectFile 为 true。\n3. readFiles.fileUrlList 引用 [[\"start\", \"userFiles\"]]。\n4. 后续 textEditor 或 chatNode 引用 {{$readFiles.system_text$}}。\n5. answerNode 输出 AI 的 answerText。\n\n标准流程：userGuide -> workflowStart -> readFiles -> textEditor -> chatNode -> answerNode。\n不要把文件内容写死进模板。不要编造文件 URL。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "文件上传"
+      }
+    },
+    {
+      "nodeId": "text_form_package",
+      "name": "表单输入资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": 220
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# form 表单输入包\n\n表单输入使用 flowNodeType=formInput。用于收集结构化字段。\n表单字段应明确 label、key、valueType、required。\n表单输出字段必须在 outputs 中声明，后续节点按 {{$formNode.fieldKey$}} 引用。\n表单上传和聊天框文件上传不同：聊天框文件上传走 workflowStart.userFiles；表单字段上传走 formInput 自身字段输出。\n未知字段不要编造默认值。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "表单输入"
+      }
+    },
+    {
+      "nodeId": "text_branch_package",
+      "name": "判断分支资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": 500
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# branch 判断分支包\n\n判断器使用 flowNodeType=ifElseNode。\nifElseList 写在 inputs 里，通常作为 hidden any 配置。\n判断输出 ifElseResult 通常为 string。\n连线要使用真实 sourceHandle，例如 clarification_gate-source-IF 或 clarification_gate-source-ELSE。\n如果平台要求字符串，就写 \"true\" / \"false\"，不要混用布尔值和字符串。\nisEmpty 条件不一定需要 value。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "判断分支"
+      }
+    },
+    {
+      "nodeId": "text_code_package",
+      "name": "代码运行资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": 780
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# code 代码运行包\n\n代码运行节点使用 flowNodeType=code，avatar=core/workflow/template/codeRun。\ncodeType 只能写 js 或 py，不要写 javascript 或 python。\nJS 代码必须提供 function main(params) 并 return 对象。\nPython 代码也必须返回对象结构。\nreturn 对象字段必须在 outputs 中声明为同名 dynamic 输出，后续才能引用。\n代码节点引用优先使用 outputs.id/key 中真实存在的字段。\n不要在代码里写真实密钥、Token、Webhook 或数据库密码。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "代码运行"
+      }
+    },
+    {
+      "nodeId": "text_tool_webhook_package",
+      "name": "工具 Webhook 资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": 1060
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# tool_webhook 工具与 Webhook 包\n\nWebhook 和工具只保留结构，不写真实地址和密钥。\n飞书 webhook 常见输入：hook_url、content。\n企业微信/钉钉常见输入：webhookUrl、message；钉钉还可能有 secret。\n数据库连接是工具节点，不要编造 databaseNode。\n没有真实 webhook 时留空，不要写 YOUR_WEBHOOK、REPLACE_ME、示例 URL。\n数据库、知识库、插件、工具 ID 不允许编造；导入后由用户在 FastGPT 页面手动配置。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "工具 Webhook"
+      }
+    },
+    {
+      "nodeId": "text_examples_package",
+      "name": "示例 JSON 资料包",
+      "intro": "V5 文本拼接资料包节点",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1040,
+        "y": 1340
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "# examples 示例 JSON 包\n\n已测模板优先参考：\n- new_fastgpt_clean_core/templates/01_file_upload_summary.json：上传文件并总结。\n- new_fastgpt_clean_core/templates/02_form_input.json：表单输入。\n- new_fastgpt_clean_core/templates/03_user_select_branch.json：用户选择分支。\n- new_fastgpt_clean_core/templates/04_loop_batch.json：批量循环。\n- new_fastgpt_clean_core/templates/09_variable_update.json：变量更新。\n- new_fastgpt_clean_core/templates/10_tool_call_basic.json：工具调用基础结构。\n\n示例只用于观察真实结构。示例中的私有模型、datasetId、pluginId、Webhook、数据库配置不可照抄。\n如果示例与核心规则冲突，以核心规则为准。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "示例 JSON"
+      }
+    },
+    {
+      "nodeId": "text_generation_input",
+      "name": "生成输入文本拼接",
+      "intro": "拼接用户需求和全部 V5 资料包",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 2460,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户原始需求：\n{{$start.userChatInput$}}\n\n资料目录：\n{{$text_catalog.system_text$}}\n\n核心规则包：\n{{$text_core_rules.system_text$}}\n\n节点模板包：\n{{$text_node_templates.system_text$}}\n\n文件上传包：\n{{$text_file_upload_package.system_text$}}\n\n表单包：\n{{$text_form_package.system_text$}}\n\n判断分支包：\n{{$text_branch_package.system_text$}}\n\n代码运行包：\n{{$text_code_package.system_text$}}\n\n工具与 Webhook 包：\n{{$text_tool_webhook_package.system_text$}}\n\n示例 JSON 包：\n{{$text_examples_package.system_text$}}\n\n请根据以上内置资料生成完整 FastGPT 工作流 JSON。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "生成输入"
+      }
+    },
+    {
+      "nodeId": "generate_ai",
+      "name": "JSON 生成 AI",
+      "intro": "根据 V5 文本资料包生成完整 FastGPT 工作流 JSON",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 2900,
+        "y": -360
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 工作流 JSON 生成器。\n\n必须严格根据输入中的 V5 文本资料包生成完整 FastGPT 工作流 JSON。\n只输出 JSON 对象，不要 Markdown，不要解释。\n\n硬规则：\n1. 顶层必须包含 nodes、edges、chatConfig。\n2. nodes 和 edges 必须是数组。\n3. 普通 workflow 必须包含 workflowStart 和 answerNode。\n4. 节点必须使用 nodeId。\n5. inputs/outputs 必须使用数组结构。\n6. edges 必须使用 source、target、sourceHandle、targetHandle。\n7. 变量引用必须使用 {{$nodeId.outputKey$}}。\n8. 禁止 flowNodeType: ai，AI 对话必须使用 chatNode。\n9. 禁止编造模型、知识库 ID、pluginId、Webhook、Token、API Key、数据库密码。\n10. 未知资源配置留空、null、空数组或省略。\n11. 输出是模板，不是最终投产业务流；需要用户导入后配置真实资源。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "",
+          "required": true,
+          "value": [
+            "text_generation_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "JSON 生成 AI"
+      }
+    },
+    {
+      "nodeId": "text_check_input",
+      "name": "检查输入文本拼接",
+      "intro": "拼接生成结果和检查规则",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 3320,
+        "y": -700
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户原始需求：\n{{$start.userChatInput$}}\n\n待检查 JSON：\n{{$generate_ai.answerText$}}\n\n核心规则：\n{{$text_core_rules.system_text$}}\n\n节点模板：\n{{$text_node_templates.system_text$}}\n\n请只输出检查 JSON。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "检查输入"
+      }
+    },
+    {
+      "nodeId": "check_ai",
+      "name": "JSON 检查 AI",
+      "intro": "检查生成 JSON 是否符合 FastGPT 结构规则",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 3740,
+        "y": -520
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 工作流 JSON 检查器。\n\n只输出 JSON 对象，不要 Markdown，不要解释。\n输出格式：\n{\n  \"pass\": true,\n  \"errors\": [],\n  \"suggestion\": \"\"\n}\n\n检查重点：JSON 是否完整；是否有 nodes/edges/chatConfig；nodes/edges 是否为数组；nodeId 是否唯一；是否有 workflowStart；是否有 answerNode；flowNodeType 是否真实；是否误用 flowNodeType: ai；inputs/outputs 是否为数组；edges 是否引用真实节点；变量引用是否使用 {{$nodeId.outputKey$}}；是否编造模型、知识库、Webhook、Token、API Key、数据库密码；文件上传是否声明 userFiles 和 fileSelectConfig。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "",
+          "required": true,
+          "value": [
+            "text_check_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "JSON 检查 AI"
+      }
+    },
+    {
+      "nodeId": "text_repair_input",
+      "name": "修复输入文本拼接",
+      "intro": "拼接生成结果、检查结果和修复依据",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 4160,
+        "y": -700
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "用户原始需求：\n{{$start.userChatInput$}}\n\n生成 JSON：\n{{$generate_ai.answerText$}}\n\n检查结果：\n{{$check_ai.answerText$}}\n\n核心规则：\n{{$text_core_rules.system_text$}}\n\n节点模板：\n{{$text_node_templates.system_text$}}\n\n相关资料：\n{{$text_file_upload_package.system_text$}}\n{{$text_form_package.system_text$}}\n{{$text_branch_package.system_text$}}\n{{$text_code_package.system_text$}}\n{{$text_tool_webhook_package.system_text$}}\n\n请输出修复后的完整 FastGPT 工作流 JSON。",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "修复输入"
+      }
+    },
+    {
+      "nodeId": "repair_ai",
+      "name": "JSON 修复 AI",
+      "intro": "根据检查结果修复完整 FastGPT 工作流 JSON",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 4900,
+        "y": -360
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "json_object"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "value": "你是 FastGPT 工作流 JSON 修复器。\n\n只输出修复后的完整 JSON 对象，不要 Markdown，不要解释。\n如果检查结果 pass=true，原样输出原 JSON。\n如果检查不通过，按 V5 文本资料包和检查错误修复。\n必须保留用户需求，不要改成其它业务。\n必须修复：顶层结构、nodeId、flowNodeType、inputs/outputs 数组、edges、answerNode、变量引用格式、伪字段、伪资源配置。\n删除 REPLACE_ME、YOUR_WEBHOOK、xxx、示例链接、假 ID、假 Token。\n未知真实资源留空、null、空数组或省略。",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "description": "workflow:max_dialog_rounds"
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "",
+          "valueType": "arrayString",
+          "description": "app:workflow.user_file_input_desc"
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "",
+          "required": true,
+          "value": [
+            "text_repair_input",
+            "system_text"
+          ],
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "valueType": "chatHistory",
+          "type": "static",
+          "description": "",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        }
+      ],
+      "catchError": false,
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "JSON 修复 AI"
+      }
+    },
+    {
+      "nodeId": "final_normalize_json",
+      "name": "最终 JSON 归一化",
+      "intro": "清理 Markdown 包裹并统一 FastGPT 变量引用格式",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 5740,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "repairText",
+          "label": "repairText",
+          "required": true,
+          "value": [
+            "repair_ai",
+            "answerText"
+          ]
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js"
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ repairText }) {\n  function clean(text) {\n    return String(text || \"\").trim().replace(/^```json\\s*/i, \"\").replace(/^```\\s*/i, \"\").replace(/```$/i, \"\").trim();\n  }\n  function normalizeFastGptReferenceText(text) {\n    return String(text).replace(/{{\\s*\\$?([A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\$?\\s*}}/g, function (_, ref) {\n      return \"{{\" + \"$\" + ref + \"$\" + \"}}\";\n    });\n  }\n  function normalizeFastGptReferences(value) {\n    if (typeof value === \"string\") return normalizeFastGptReferenceText(value);\n    if (Array.isArray(value)) return value.map(normalizeFastGptReferences);\n    if (value && typeof value === \"object\") {\n      for (const key of Object.keys(value)) value[key] = normalizeFastGptReferences(value[key]);\n    }\n    return value;\n  }\n  const text = clean(repairText);\n  try {\n    const workflow = normalizeFastGptReferences(JSON.parse(text));\n    return { normalizedJsonText: JSON.stringify(workflow, null, 2) };\n  } catch (e) {\n    return { normalizedJsonText: normalizeFastGptReferenceText(text) };\n  }\n}"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": ""
+        },
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "system_rawResponse",
+          "valueType": "object",
+          "type": "static"
+        },
+        {
+          "id": "normalizedJsonText",
+          "type": "dynamic",
+          "key": "normalizedJsonText",
+          "valueType": "string",
+          "label": "normalizedJsonText"
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "error",
+          "valueType": "string",
+          "type": "error"
+        }
+      ],
+      "catchError": false,
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "最终 JSON 归一化"
+      }
+    },
+    {
+      "nodeId": "answer",
+      "name": "指定回复",
+      "intro": "输出 V5 生成并修复后的完整工作流 JSON",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 6160,
+        "y": -360
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "value": "{{$final_normalize_json.normalizedJsonText$}}",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content"
+        }
+      ],
+      "outputs": [],
+      "_v5NodeMetadata": {
+        "schema": "v5_text_package_generator_v1",
+        "purpose": "V5 生成器内部说明；不作为 FastGPT 运行变量、输入、输出或连线使用。",
+        "label": "指定回复"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "text_catalog",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_catalog-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_core_rules",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_core_rules-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_node_templates",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_node_templates-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_file_upload_package",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_file_upload_package-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_form_package",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_form_package-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_branch_package",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_branch_package-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_code_package",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_code_package-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_tool_webhook_package",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_tool_webhook_package-target-left"
+    },
+    {
+      "source": "start",
+      "target": "text_examples_package",
+      "sourceHandle": "start-source-right",
+      "targetHandle": "text_examples_package-target-left"
+    },
+    {
+      "source": "text_catalog",
+      "target": "text_generation_input",
+      "sourceHandle": "text_catalog-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_core_rules",
+      "target": "text_generation_input",
+      "sourceHandle": "text_core_rules-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_node_templates",
+      "target": "text_generation_input",
+      "sourceHandle": "text_node_templates-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_file_upload_package",
+      "target": "text_generation_input",
+      "sourceHandle": "text_file_upload_package-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_form_package",
+      "target": "text_generation_input",
+      "sourceHandle": "text_form_package-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_branch_package",
+      "target": "text_generation_input",
+      "sourceHandle": "text_branch_package-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_code_package",
+      "target": "text_generation_input",
+      "sourceHandle": "text_code_package-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_tool_webhook_package",
+      "target": "text_generation_input",
+      "sourceHandle": "text_tool_webhook_package-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_examples_package",
+      "target": "text_generation_input",
+      "sourceHandle": "text_examples_package-source-right",
+      "targetHandle": "text_generation_input-target-left"
+    },
+    {
+      "source": "text_generation_input",
+      "target": "generate_ai",
+      "sourceHandle": "text_generation_input-source-right",
+      "targetHandle": "generate_ai-target-left"
+    },
+    {
+      "source": "generate_ai",
+      "target": "text_check_input",
+      "sourceHandle": "generate_ai-source-right",
+      "targetHandle": "text_check_input-target-left"
+    },
+    {
+      "source": "text_core_rules",
+      "target": "text_check_input",
+      "sourceHandle": "text_core_rules-source-right",
+      "targetHandle": "text_check_input-target-left"
+    },
+    {
+      "source": "text_node_templates",
+      "target": "text_check_input",
+      "sourceHandle": "text_node_templates-source-right",
+      "targetHandle": "text_check_input-target-left"
+    },
+    {
+      "source": "text_check_input",
+      "target": "check_ai",
+      "sourceHandle": "text_check_input-source-right",
+      "targetHandle": "check_ai-target-left"
+    },
+    {
+      "source": "generate_ai",
+      "target": "text_repair_input",
+      "sourceHandle": "generate_ai-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "check_ai",
+      "target": "text_repair_input",
+      "sourceHandle": "check_ai-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_core_rules",
+      "target": "text_repair_input",
+      "sourceHandle": "text_core_rules-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_node_templates",
+      "target": "text_repair_input",
+      "sourceHandle": "text_node_templates-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_file_upload_package",
+      "target": "text_repair_input",
+      "sourceHandle": "text_file_upload_package-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_form_package",
+      "target": "text_repair_input",
+      "sourceHandle": "text_form_package-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_branch_package",
+      "target": "text_repair_input",
+      "sourceHandle": "text_branch_package-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_code_package",
+      "target": "text_repair_input",
+      "sourceHandle": "text_code_package-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_tool_webhook_package",
+      "target": "text_repair_input",
+      "sourceHandle": "text_tool_webhook_package-source-right",
+      "targetHandle": "text_repair_input-target-left"
+    },
+    {
+      "source": "text_repair_input",
+      "target": "repair_ai",
+      "sourceHandle": "text_repair_input-source-right",
+      "targetHandle": "repair_ai-target-left"
+    },
+    {
+      "source": "repair_ai",
+      "target": "final_normalize_json",
+      "sourceHandle": "repair_ai-source-right",
+      "targetHandle": "final_normalize_json-target-left"
+    },
+    {
+      "source": "final_normalize_json",
+      "target": "answer",
+      "sourceHandle": "final_normalize_json-source-right",
+      "targetHandle": "answer-target-left"
+    }
+  ],
+  "chatConfig": {
+    "variables": [],
+    "scheduledTriggerConfig": {
+      "cronString": "",
+      "timezone": "Etc/GMT-8",
+      "defaultPrompt": ""
+    },
+    "welcomeText": "#### FastGPT V5 文本拼接资料包生成器\n输入工作流目标后，系统会把内置资料包拼接给 AI，生成可导入的 FastGPT 工作流 JSON。"
+  },
+  "_v5Metadata": {
+    "schema": "v5_text_package_generator_v1",
+    "goal": "Use textEditor package nodes as an internal static reference library for generating FastGPT workflow JSON.",
+    "writeBoundary": "Only files under workflow_template_generator_V5 are generated or modified for V5.",
+    "sourcePolicy": "FastGPT-main and other project files are read-only references."
+  }
+}
