@@ -21,6 +21,34 @@ V5.1 的目标调整为：骨架模板生成器 + 连线专项自检修复。
 - 把变量传值误写到 `edges` 里，而不是写到节点 `inputs.value` 或文本变量 `{{$nodeId.outputKey$}}` 中。
 - 普通节点连线没有使用 `nodeId-source-right` / `nodeId-target-left` 这类平台连接点。
 
+V5.1 不再只检查 edges 连线，还必须检查变量传值链路。
+
+重点检查：
+
+- edges 只表示流程顺序。
+- `inputs.value` / 文本变量引用负责传值。
+- code `params.xxx` 必须有同名 inputs。
+- code return 必须匹配 outputs。
+- textEditor 必须拼接上游变量。
+- chatNode.userChatInput 必须引用真实上游输出。
+- answerNode 必须引用最终输出。
+
+V5.1 新增代码节点 JSON 字符串转义检查。
+
+code 节点的 `code.value` 是 JSON 字符串，因此 JS 正则和换行符必须二次转义。
+
+重点禁止：
+
+- `/\s+/`
+- `split('\n')`
+
+推荐：
+
+- `/\\s+/`
+- `split(/\\r?\\n/)`
+
+最终归一化节点会先清理 Markdown 包裹，再尝试 `JSON.parse`；如果失败，会尝试修复常见代码字符串转义问题后再次解析。如果仍然失败，会返回修正后的原文本，此类错误需要人工检查。
+
 V5.1 输出重点是结构清楚、节点合理、方便人工配置的模板，而不是完整业务 JSON。
 
 也就是说，V5 暂时不优先沿用 V4 的源码轻量索引思路，而是把生成 FastGPT 工作流所需的节点模板、节点说明、输入输出规则、连线规则和自检规则，整理成可直接拼接进工作流节点提示词或文本节点中的模板文本。
@@ -64,6 +92,7 @@ V5 可以参考项目内任何有帮助的文件，但所有产物必须落在 `
 - 输出目标改为可导入、可参考、可人工补全的 FastGPT 工作流模板 JSON。
 - 不追求完整业务流，不自动补齐真实模型、知识库、Webhook、数据库、插件、Token、API Key 或 secret。
 - 连线检查要作为 V5.1 的重点能力，特别检查 `sourceHandle` / `targetHandle` 是否误用了变量 key。
+- 变量传值链路也要作为 V5.1 的重点能力，特别检查 code 输入输出、textEditor 变量拼接、chatNode 输入引用和 answerNode 最终回复引用。
 - 所有模板文本必须能追溯到平台源码、当前规则文档或已测 JSON。
 - 不凭空编造模型、知识库 ID、Webhook、数据库连接、插件 ID、Token、API Key 或其它真实资源。
 
