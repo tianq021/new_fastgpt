@@ -1,0 +1,41 @@
+{
+  "feConfigs": {},
+  "llmModels": [
+    {
+      "provider": "ollama",
+      "model": "qwen3:1.7b",
+      "name": "Qwen3-1.7B",
+      "type": "llm",
+      "requestUrl": "http://host.docker.internal:11434/v1/chat/completions",
+      "requestAuth": "Bearer ollama",
+      "maxContext": 16000,
+      "maxResponse": 4000,
+      "quoteMaxToken": 8000,
+      "maxTemperature": 1,
+      "functionCall": false,
+      "toolChoice": false,
+      "vision": false,
+      "charsPointsPrice": 0,
+      "isActive": true,
+      "isDefault": true,
+      "isDefaultDatasetTextModel": true,
+      "isDefaultChatTitleModel": true
+    }
+  ],
+  "vectorModels": [
+    {
+      "provider": "ollama",
+      "model": "quentinz/bge-large-zh-v1.5:f32",
+      "name": "BGE-Large-ZH",
+      "type": "embedding",
+      "requestUrl": "http://host.docker.internal:11434/v1/embeddings",
+      "requestAuth": "Bearer ollama",
+      "defaultToken": 512,
+      "maxToken": 512,
+      "weight": 1,
+      "charsPointsPrice": 0,
+      "isActive": true,
+      "isDefault": true
+    }
+  ]
+}

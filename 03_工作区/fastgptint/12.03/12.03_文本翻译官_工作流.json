@@ -1,0 +1,441 @@
+{
+  "nodes": [
+    {
+      "flowNodeType": "userGuide",
+      "avatar": "/imgs/workflow/userGuide.png",
+      "name": "系统配置",
+      "intro": "可以配置应用的系统参数",
+      "version": "481",
+      "inputs": [
+        {
+          "key": "welcomeText",
+          "label": "core.app.Welcome Text",
+          "valueType": "string",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": "#### 文本翻译官\n请输入要翻译的中文文本，我会把它翻译成英文，并给出字数统计。"
+        },
+        {
+          "key": "variables",
+          "label": "core.app.Chat Variable",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": []
+        },
+        {
+          "key": "questionGuide",
+          "label": "core.app.Question Guide",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": {
+            "open": false
+          }
+        },
+        {
+          "key": "tts",
+          "label": "",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": {
+            "type": "web"
+          }
+        },
+        {
+          "key": "whisper",
+          "label": "",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": {
+            "open": false,
+            "autoSend": false,
+            "autoTTSResponse": false
+          }
+        },
+        {
+          "key": "scheduleTrigger",
+          "label": "",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": null
+        }
+      ],
+      "nodeId": "userGuide",
+      "position": {
+        "x": 200,
+        "y": -560
+      },
+      "outputs": []
+    },
+    {
+      "flowNodeType": "workflowStart",
+      "avatar": "/imgs/workflow/userChatInput.svg",
+      "name": "流程开始",
+      "intro": "",
+      "version": "481",
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "label": "用户问题",
+          "valueType": "string",
+          "required": true,
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "toolDescription": "用户问题"
+        }
+      ],
+      "nodeId": "448745",
+      "position": {
+        "x": 700,
+        "y": -480
+      },
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "key": "userChatInput",
+          "type": "static",
+          "valueType": "string",
+          "label": "core.module.input.label.user question"
+        }
+      ]
+    },
+    {
+      "flowNodeType": "chatNode",
+      "avatar": "core/workflow/template/aiChat",
+      "name": "AI 对话（翻译）",
+      "intro": "调用大模型把用户中文翻译成英文，只输出译文。 [SourceMark:tianq|tianq021 at google mail|202403****8046]",
+      "showStatus": true,
+      "version": "481",
+      "inputs": [
+        {
+          "key": "model",
+          "label": "core.module.input.label.aiModel",
+          "valueType": "string",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "value": "qwen3:1.7b"
+        },
+        {
+          "key": "temperature",
+          "label": "",
+          "valueType": "number",
+          "step": 1,
+          "max": 10,
+          "min": 0,
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": 0
+        },
+        {
+          "key": "maxToken",
+          "label": "",
+          "valueType": "number",
+          "step": 50,
+          "max": 4000,
+          "min": 100,
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": 2000
+        },
+        {
+          "key": "isResponseAnswerText",
+          "label": "",
+          "valueType": "boolean",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": true
+        },
+        {
+          "key": "quoteTemplate",
+          "label": "",
+          "valueType": "string",
+          "renderTypeList": [
+            "hidden"
+          ]
+        },
+        {
+          "key": "quotePrompt",
+          "label": "",
+          "valueType": "string",
+          "renderTypeList": [
+            "hidden"
+          ]
+        },
+        {
+          "key": "systemPrompt",
+          "label": "core.ai.Prompt",
+          "valueType": "string",
+          "placeholder": "core.app.tip.chatNodeSystemPromptTip",
+          "max": 3000,
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "value": "你是专业的中英翻译。用户会输入一段中文，请翻译成自然、地道的英文。\n要求：\n1. 只输出英文译文，不要输出解释、拼音或中文。\n2. 保留原文的换行与标点层级。\n3. 如果输入不是中文，原样返回并说明。",
+          "description": "core.app.tip.systemPromptTip"
+        },
+        {
+          "key": "history",
+          "label": "core.module.input.label.chat history",
+          "valueType": "chatHistory",
+          "required": true,
+          "max": 50,
+          "min": 0,
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "value": 6,
+          "description": "最多携带多少轮对话记录"
+        },
+        {
+          "key": "userChatInput",
+          "label": "用户问题",
+          "valueType": "string",
+          "required": true,
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "value": [
+            "448745",
+            "userChatInput"
+          ],
+          "toolDescription": "用户问题"
+        },
+        {
+          "key": "quoteQA",
+          "label": "",
+          "valueType": "datasetQuote",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "debugLabel": "知识库引用",
+          "description": ""
+        }
+      ],
+      "nodeId": "loOvhld2ZTKa",
+      "position": {
+        "x": 1160,
+        "y": -480
+      },
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "type": "static",
+          "valueType": "chatHistory",
+          "label": "core.module.output.label.New context",
+          "description": "core.module.output.description.New context",
+          "required": true
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "type": "static",
+          "valueType": "string",
+          "label": "core.module.output.label.Ai response content",
+          "description": "core.module.output.description.Ai response content",
+          "required": true
+        }
+      ]
+    },
+    {
+      "flowNodeType": "code",
+      "avatar": "/imgs/workflow/code.svg",
+      "name": "代码运行（译文清洗与统计）",
+      "intro": "去掉模型可能带出的代码块标记，统计字符数与词数。 [SourceMark:tianq|tianq021 at google mail|202403****8046]",
+      "showStatus": true,
+      "version": "482",
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "label": "",
+          "valueType": "dynamic",
+          "required": false,
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectApp",
+              "selectDataset"
+            ],
+            "showDefaultValue": true,
+            "showDescription": false
+          },
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "description": "这些变量会作为代码的运行的输入参数"
+        },
+        {
+          "key": "codeType",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": "js"
+        },
+        {
+          "key": "code",
+          "label": "",
+          "renderTypeList": [
+            "custom"
+          ],
+          "value": "function main({data1}) {\n  let text = String(data1 || '').trim();\n  text = text.replace(/^```[a-zA-Z]*\\s*/, '').replace(/```$/, '').trim();\n  const chars = text.replace(/\\s/g, '').length;\n  const words = text.split(/\\s+/).filter(Boolean).length;\n  return {\n    result: text + '\\n\\n---\\n英文字符数：' + chars + '\\n英文词数：' + words\n  };\n}"
+        },
+        {
+          "key": "data1",
+          "label": "data1",
+          "valueType": "string",
+          "renderTypeList": [
+            "reference"
+          ],
+          "value": [
+            "loOvhld2ZTKa",
+            "answerText"
+          ],
+          "description": "",
+          "canEdit": true
+        }
+      ],
+      "nodeId": "w0oBbQ3YJHye",
+      "position": {
+        "x": 1620,
+        "y": -480
+      },
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点"
+        },
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "type": "static",
+          "valueType": "object",
+          "label": "完整响应数据"
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "type": "static",
+          "valueType": "object",
+          "label": "运行错误",
+          "description": "代码运行错误信息，成功时返回空"
+        },
+        {
+          "id": "qLUQfhG0ILRX",
+          "key": "result",
+          "type": "dynamic",
+          "valueType": "string",
+          "label": "result"
+        },
+        {
+          "id": "gR0mkQpJ4Og8",
+          "key": "data2",
+          "type": "dynamic",
+          "valueType": "string",
+          "label": "data2"
+        }
+      ]
+    },
+    {
+      "flowNodeType": "answerNode",
+      "avatar": "/imgs/workflow/reply.png",
+      "name": "指定回复",
+      "intro": "把清洗后的译文与统计结果回复给用户。 [SourceMark:tianq|tianq021 at google mail|202403****8046]",
+      "version": "481",
+      "inputs": [
+        {
+          "key": "text",
+          "label": "core.module.input.label.Response content",
+          "valueType": "any",
+          "required": true,
+          "placeholder": "core.module.input.description.Response content",
+          "selectedTypeIndex": 1,
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "value": [
+            "w0oBbQ3YJHye",
+            "qLUQfhG0ILRX"
+          ],
+          "description": "core.module.input.description.Response content"
+        }
+      ],
+      "nodeId": "foO69L5FOmDQ",
+      "position": {
+        "x": 2080,
+        "y": -480
+      },
+      "outputs": []
+    }
+  ],
+  "edges": [
+    {
+      "target": "loOvhld2ZTKa",
+      "sourceHandle": "448745-source-right",
+      "targetHandle": "loOvhld2ZTKa-target-left",
+      "source": "448745"
+    },
+    {
+      "target": "w0oBbQ3YJHye",
+      "sourceHandle": "loOvhld2ZTKa-source-right",
+      "targetHandle": "w0oBbQ3YJHye-target-left",
+      "source": "loOvhld2ZTKa"
+    },
+    {
+      "target": "foO69L5FOmDQ",
+      "sourceHandle": "w0oBbQ3YJHye-source-right",
+      "targetHandle": "foO69L5FOmDQ-target-left",
+      "source": "w0oBbQ3YJHye"
+    }
+  ],
+  "chatConfig": {
+    "scheduledTriggerConfig": {
+      "timezone": "Asia/Shanghai",
+      "cronString": "",
+      "defaultPrompt": ""
+    },
+    "variables": []
+  },
+  "_antiTheftMetadata": {
+    "studentIdHint": "202403****8046",
+    "ownerAlias": "tianq",
+    "contactHint": "tianq021 at google mail",
+    "schema": "non_platform_virtual_metadata_v1"
+  }
+}

@@ -1,0 +1,19 @@
+聚合数据平台 AppKey 记录（任务书3-2）
+更新日期：2026-10-10
+
+1. 天气预报接口（1213-根据城市查询天气）
+   请求地址：http://apis.juhe.cn/simpleWeather/query
+   请求参数：key、city（城市名，如：沈阳）
+   AppKey：e381d1704026455078bc89960b43f19b
+
+2. 新闻头条接口（923-新闻列表查询）
+   请求地址：http://v.juhe.cn/toutiao/index
+   请求参数：key、type（分类，如：guonei/keji/yule）
+   AppKey：b1d5b42d15ab654edbd9a0a42c994d5c
+
+3. 历史上的今天接口（849-事件列表 v2.0）
+   请求地址：http://v.juhe.cn/todayOnhistory/queryEvent
+   请求参数：key、date（日期，格式 月/日，如：12/15）
+   AppKey：f71b5437c6cb2a69e446e168cd2b23cb
+
+注意：每个接口的 AppKey 唯一，调用哪个接口就用哪个接口的密钥，切勿混用。

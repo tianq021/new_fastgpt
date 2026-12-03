@@ -1,8 +1,13 @@
+# 第三方平台源码（别人家的代码，不上传）
+/01_平台源码/
+/FastGPT-main/
+
+# 历史归档（旧生成器、临时产物、IDE 痕迹）
+/99_归档/
 /.agents/
 /.idea/
-/FastGPT-main/
-/FastGPT_防盗标识方案总结.md
-/new_fastgpt_clean_core.7z
+/.workbuddy/
 
+/new_fastgpt_clean_core.7z
 __pycache__/
 *.pyc

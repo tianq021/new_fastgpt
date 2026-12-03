@@ -1,73 +1,70 @@
-# FastGPT 工作流 JSON 资料与节点分析
+# FastGPT 工作区索引
 
-围绕 FastGPT 工作流 JSON 的规则整理、模板复用和节点分析资料库，帮助使用者理解节点配置，并为 AI 辅助生成、检查和修复工作流提供参考。
+整理日期：2026-12-03　｜　目标：只保留关键内容，结构一层可读
 
-**当前统一入口是 [`fastgpt_发布包/`](fastgpt_发布包/)**；第二批整理资料位于 [`new_fastgpt_clean_core/`](new_fastgpt_clean_core/)；节点分析入口位于 [`new_test_json/`](new_test_json/)。
+这个文件夹是 **FastGPT 平台源码 + 规范资料 + 日期工作区** 的集合，不是单一应用：没有统一构建入口，脚本都是独立的 Python / Node 单文件。
 
-仓库交付内容以 Markdown、JSON 和说明文件为主，可直接浏览或下载使用。它没有统一的应用启动、依赖安装或构建命令；使用工作流模板时，需要自行准备 FastGPT 环境。
+## 目录结构
 
-## 资料导航
+```
+G:\new_fastgpt\
+├─ 01_平台源码\
+│   └─ FastGPT-main\            FastGPT 开源代码快照（4.15.0-5，只读参考）
+├─ 02_规范与资料\
+│   ├─ fastgpt_发布包\          完整资料包 A002：规范、节点母版、通过 JSON、校验脚本
+│   ├─ new_fastgpt_clean_core\  第二批整理：docs / templates / examples / archive
+│   ├─ FastGPT工作流节点全量分析.md
+│   ├─ FastGPT_防盗标识方案总结.md
+│   └─ API.txt
+├─ 03_工作区\
+│   └─ fastgptint\              日期工作区（所有当日产出放这里）
+│       ├─ 11.29\fastgpt-local\ 本地 Docker 部署：docker-compose.yml、config.json、start-fastgpt.ps1
+│       └─ 12.03\               文本翻译官工作流 JSON + 使用说明
+├─ 04_工具与服务\
+│   ├─ tools\                   工作流 JSON 校验器、docx/pdf 渲染脚本
+│   ├─ new_test_json\           生成脚本与产出 JSON（v3/v4/v5、审查修订）
+│   └─ document_service_reference\ 独立文档服务（FastAPI，需单独装依赖）
+├─ 99_归档\
+│   ├─ workflow_template_generator_V2~V6\  历史生成器（只作存档，不要照它生成）
+│   ├─ generated\ output\ tmp\  历史中间产物
+│   └─ .idea\ .agents\ .workbuddy\  旧 IDE / 工具痕迹
+├─ AGENTS.md                     AI 协作规则（硬规则在这里）
+├─ README.md                     本文件
+└─ .gitignore
+```
 
-| 入口 | 定位 | 主要内容 |
-| --- | --- | --- |
-| [fastgpt_发布包](fastgpt_发布包/) | 当前统一入口 | 完整资料、读取规则、生成规范、专项补丁、工作流母版与历史参考 |
-| [new_fastgpt_clean_core](new_fastgpt_clean_core/) | 第二批整理资料 | 按规则、模板、案例和归档重新组织的资料，便于按需读取和复用 |
-| [new_test_json](new_test_json/) | 节点分析 | 节点界面中可填写的内容、资源选择方法与配置注意事项 |
-| [FastGPT 工作流节点全量分析](FastGPT工作流节点全量分析.md) | 节点分析补充 | 基于仓库内源码快照整理的节点分类、能力、适用场景与限制 |
+## 快速导航
 
-## 这个项目可以帮助你做什么
-
-- **理解节点**：区分节点用途、用户可填写项与平台内部字段，按需求选择节点。
-- **参考 JSON 结构**：查看节点输入输出、变量引用、连线和聊天配置的组织方式。
-- **复用工作流母版**：从文件上传、表单、分支、循环、消息推送等模板开始组合流程。
-- **辅助 AI 生成与修复**：将相关规则、补丁和母版作为上下文，减少凭空猜测字段。
-- **定位常见问题**：对照自检清单排查导入、变量传递、代码节点和自动执行配置。
-
-## 从哪里开始
-
-### 1. 了解完整资料：统一入口
-
-进入 [`fastgpt_发布包/fastgpt_完整资料/fastgpt/`](fastgpt_发布包/fastgpt_完整资料/fastgpt/)，先看：
-
-1. [文件整理说明](fastgpt_发布包/fastgpt_完整资料/fastgpt/00_给我看的_FastGPT文件整理说明_2026-05-19.txt)：了解资料组织方式。
-2. [文件等级与读取规则](fastgpt_发布包/fastgpt_完整资料/fastgpt/00_给AI看的_FastGPT文件等级与读取规则_2026-05-19.txt)：了解规则、补丁和母版之间的关系。
-3. [`md/`](fastgpt_发布包/fastgpt_完整资料/fastgpt/md/)：按需求查阅总规范、专项补丁和 `tested_json/` 母版。
-
-`old/` 保存历史资料；遇到同一问题的不同说法，应核对文件日期和修订说明，优先采用较新的适用规则。外层文件还保留了原始发布批次的实验包说明，阅读当前仓库资料可直接进入上述已展开目录。
-
-### 2. 按主题使用：第二批整理资料
-
-[`new_fastgpt_clean_core/`](new_fastgpt_clean_core/) 将资料拆成四部分：
-
-| 目录 | 内容 |
+| 我要做什么 | 去哪里 |
 | --- | --- |
-| [docs](new_fastgpt_clean_core/docs/) | 核心规范、节点速查、错误自检、生成提示词、模板索引及补丁 |
-| [templates](new_fastgpt_clean_core/templates/) | 按用途命名的工作流 JSON 母版 |
-| [examples](new_fastgpt_clean_core/examples/) | 完整案例与依赖特定环境的案例 |
-| [archive](new_fastgpt_clean_core/archive/) | 历史资料和元数据 |
+| 写 / 改工作流 JSON | 先看 `02_规范与资料/fastgpt_发布包/`，细节看 `02_规范与资料/new_fastgpt_clean_core/docs/` |
+| 查节点能填什么 | `02_规范与资料/FastGPT工作流节点全量分析.md` |
+| 校验收到的 JSON | `04_工具与服务/tools/validate_fastgpt_workflow.js`（注意：它是给"文档处理模板"写的，要求 readFiles/textEditor/maxFiles=10） |
+| 起本地 FastGPT | `03_工作区/fastgptint/11.29/fastgpt-local/start-fastgpt.ps1` |
+| 今天的产出 | `03_工作区/fastgptint/<MM.DD>/` |
+| 看平台实现逻辑 | `01_平台源码/FastGPT-main/`（**版本 4.15.0-5，不等于运行版本**） |
 
-从 [AI 读取顺序](new_fastgpt_clean_core/docs/00_AI读取顺序.md) 开始，再查 [模板索引](new_fastgpt_clean_core/docs/05_模板索引.md)。这批资料适合按主题查找规则、选取母版；项目总入口仍是 `fastgpt_发布包/`。
+## 本地实例关键信息
 
-### 3. 学习节点配置：节点分析
+| 项 | 值 |
+| --- | --- |
+| 访问地址 | http://127.0.0.1:3000 |
+| 账号 | `root` / `1234` |
+| 运行版本 | 镜像 `ghcr.io/labring/fastgpt:v4.14.26`（**不是**源码 4.15.0-5） |
+| 部署目录 | `03_工作区/fastgptint/11.29/fastgpt-local/` |
+| 模型 | 本地 Ollama：`qwen3:1.7b`（对话）、`quentinz/bge-large-zh-v1.5:f32`（向量） |
+| 模型注册方式 | 4.14.26 **不读** `config.json` 里的 llmModels，模型要写进 Mongo `system_models`（走 `POST /api/core/ai/model/update`） |
 
-从 [全部节点：用户可填写项说明](new_test_json/FastGPT全部节点_用户可填写项说明.md) 入手，了解每类节点在界面中要填什么、如何选择资源、哪些内部字段不应手工修改。
+## 两个必知的版本差异（踩过坑）
 
-需要进一步理解节点能力和选型时，结合 [节点全量分析](FastGPT工作流节点全量分析.md) 阅读。分析对应仓库记录的源码状态，具体界面和可用节点以自己的 FastGPT 部署版本为准。
+1. **代码节点 `version` 是 `482`**（`userGuide`/`workflowStart`/`chatNode`/`answerNode` 是 `481`，`textEditor` 是 `486`）。写成 481 会导致应用页前端白屏，但后端接口全部 200——只测接口发现不了。
+2. **动态输出引用要用 output `id` 不是 `key`**：代码节点 `result` 的 id 是 `qLUQfhG0ILRX`，下游要写 `["<codeNodeId>","qLUQfhG0ILRX"]`，写 key 会静默拿到空值。
+3. 代码节点动态输入容器 key 是 `system_addInputParam`，业务输入需 `canEdit: true`。
 
-## 使用模板的基本流程
+## 版本与状态说明
 
-1. 明确输入、输出、分支条件，以及需要调用的模型或外部服务。
-2. 阅读对应规范和补丁，选择接近需求的母版。
-3. 修改或生成 JSON，检查节点 ID、变量引用、连线和节点输入输出是否一致。
-4. 导入自己的 FastGPT 环境，选择模型、知识库、应用或插件，补齐必要配置。
-5. 使用少量输入验证正常路径与分支，再验证文件、循环或外部服务调用。
+- `01_平台源码/FastGPT-main`：4.15.0-5（2026 年快照）
+- 实际运行：4.14.26 镜像，官方已停止维护 4.14.x（当前维护 4.15–4.18）
+- 工作流交付格式参照 4.14.26 实测验证结果，不以源码版本推断行为
 
-模板覆盖文件上传总结、表单输入、用户选择分支、批量循环、数据库连接、企业微信／钉钉／飞书推送、变量更新、工具调用和网页抓取等结构，具体文件见 [模板索引](new_fastgpt_clean_core/docs/05_模板索引.md)。
-
-模型、知识库、插件和服务连接配置依赖目标环境。不要照抄其他环境的资源 ID，也不要将真实 API Key、Token、密码或 Webhook 写入公开 JSON。JSON 语法校验通过不等于已在目标环境中运行通过。
-
-## 反馈与维护
-
-反馈问题时，请提供所用资料或模板的相对路径、FastGPT 版本、复现步骤、预期行为与实际结果，并附脱敏后的报错或最小 JSON。
-
-更新规则时注明适用范围和依据；更新模板时说明是否完成 JSON 检查、平台导入及实际运行验证，便于读者判断可复用程度。
+详细工作约定见 [AGENTS.md](AGENTS.md)。
